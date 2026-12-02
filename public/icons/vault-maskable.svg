@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="violetGlow" cx="0" cy="0" r="1" gradientTransform="translate(128 92) rotate(38) scale(430)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b5cf6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="0" cy="0" r="1" gradientTransform="translate(412 430) rotate(-140) scale(390)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vStroke" x1="194" y1="164" x2="318" y2="326" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <filter id="whiteGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="#05070e"/>
+  <rect width="512" height="512" fill="url(#violetGlow)"/>
+  <rect width="512" height="512" fill="url(#cyanGlow)"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M190 174L256 308L322 174" stroke="url(#vStroke)" stroke-width="28"/>
+    <circle cx="256" cy="148" r="10" fill="#22d3ee" stroke="none" filter="url(#whiteGlow)"/>
+    <circle cx="256" cy="148" r="10" fill="#67e8f9" stroke="none"/>
+  </g>
+
+  <text x="256" y="399" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="600" letter-spacing="16">VAULT</text>
+</svg>

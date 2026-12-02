@@ -1,15 +1,32 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Plus, Minus, Search, X, ArrowLeftRight } from "lucide-react";
+import {
+  Plus,
+  Minus,
+  Search,
+  X,
+  ArrowLeftRight,
+  ShieldAlert,
+} from "lucide-react";
 import { PageTransition } from "@/components/vault/page-transition";
 import { GlassCard } from "@/components/vault/glass-card";
 import { TransactionItem } from "@/components/vault/transaction-item";
+import { Button } from "@/components/ui/button";
+import { GlassSheetModal } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useVault } from "@/context/vault-context";
 import { ALL_EXPENSE_CATEGORIES } from "@/lib/categories";
-import { cn, formatINR, getDateGroupLabel } from "@/lib/utils";
+import { sortTransactionsDesc } from "@/lib/calculations/finance";
+import {
+  cn,
+  formatFullDate,
+  formatINR,
+  getDateGroupLabel,
+} from "@/lib/utils";
+import { toast } from "@/stores/toast-store";
 import type { ExpenseCategory, TransactionWithBalance } from "@/types/vault";
 
 type TypeFilter = "all" | "expense" | "income";
@@ -29,14 +46,21 @@ export default function TransactionsPage() {
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("All");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [pendingDelete, setPendingDelete] =
+    useState<TransactionWithBalance | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return transactionsWithBalance.filter((tx) => {
+    return sortTransactionsDesc(transactionsWithBalance).filter((tx) => {
       if (typeFilter !== "all" && tx.type !== typeFilter) return false;
       if (categoryFilter !== "All" && tx.category !== categoryFilter) {
         return false;
       }
+      if (dateFrom && tx.date < dateFrom) return false;
+      if (dateTo && tx.date > dateTo) return false;
       if (!query) return true;
       return (
         tx.title.toLowerCase().includes(query) ||
@@ -45,7 +69,14 @@ export default function TransactionsPage() {
         (tx.source?.toLowerCase().includes(query) ?? false)
       );
     });
-  }, [transactionsWithBalance, search, typeFilter, categoryFilter]);
+  }, [
+    transactionsWithBalance,
+    search,
+    typeFilter,
+    categoryFilter,
+    dateFrom,
+    dateTo,
+  ]);
 
   const grouped = useMemo(() => {
     const groups: Array<{
@@ -68,14 +99,39 @@ export default function TransactionsPage() {
   }, [filtered, referenceDate]);
 
   const filteredTotals = useMemo(() => {
-    let added = 0;
-    let spent = 0;
+    let addedPaise = 0;
+    let spentPaise = 0;
     for (const tx of filtered) {
-      if (tx.type === "income") added += tx.amount;
-      else spent += tx.amount;
+      if (tx.type === "income") addedPaise += tx.amountPaise;
+      else spentPaise += tx.amountPaise;
     }
-    return { added, spent };
+    return { addedPaise, spentPaise };
   }, [filtered]);
+
+  const requestDelete = (id: string) => {
+    const transaction = transactionsWithBalance.find((tx) => tx.id === id);
+    if (transaction) setPendingDelete(transaction);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+
+    setIsDeleting(true);
+    try {
+      await deleteTransaction(pendingDelete.id);
+      toast("Transaction deleted", {
+        description: `${pendingDelete.title} was removed and balances were recalculated.`,
+        variant: "success",
+      });
+      setPendingDelete(null);
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Unable to delete transaction.";
+      toast("Delete failed", { description: message, variant: "error" });
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   return (
     <PageTransition>
@@ -171,7 +227,11 @@ export default function TransactionsPage() {
               <span className="ml-2 text-slate-500">
                 • Net{" "}
                 <span className="text-slate-200 font-medium">
-                  {formatINR(filteredTotals.added - filteredTotals.spent, false)}
+                  {formatINR(
+                    (filteredTotals.addedPaise - filteredTotals.spentPaise) /
+                      100,
+                    false
+                  )}
                 </span>
               </span>
             ) : null}
@@ -201,6 +261,64 @@ export default function TransactionsPage() {
             })}
           </div>
         ) : null}
+
+        {/* Optional date range */}
+        <div className="flex flex-wrap items-end gap-2 border-t border-white/[0.06] pt-3">
+          <div className="min-w-[130px] flex-1 space-y-1">
+            <Label
+              htmlFor="transaction-date-from"
+              className="text-[11px] text-slate-400"
+            >
+              From date
+            </Label>
+            <Input
+              id="transaction-date-from"
+              type="date"
+              value={dateFrom}
+              max={dateTo || undefined}
+              onChange={(event) => {
+                const value = event.target.value;
+                setDateFrom(value);
+                if (value && dateTo && value > dateTo) setDateTo("");
+              }}
+              className="h-9 text-xs [color-scheme:dark]"
+            />
+          </div>
+
+          <div className="min-w-[130px] flex-1 space-y-1">
+            <Label
+              htmlFor="transaction-date-to"
+              className="text-[11px] text-slate-400"
+            >
+              To date
+            </Label>
+            <Input
+              id="transaction-date-to"
+              type="date"
+              value={dateTo}
+              min={dateFrom || undefined}
+              onChange={(event) => {
+                const value = event.target.value;
+                setDateTo(value);
+                if (value && dateFrom && value < dateFrom) setDateFrom("");
+              }}
+              className="h-9 text-xs [color-scheme:dark]"
+            />
+          </div>
+
+          {dateFrom || dateTo ? (
+            <button
+              type="button"
+              onClick={() => {
+                setDateFrom("");
+                setDateTo("");
+              }}
+              className="h-9 shrink-0 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 text-xs font-medium text-slate-300 transition-colors hover:bg-white/[0.08] hover:text-white cursor-pointer"
+            >
+              Clear dates
+            </button>
+          ) : null}
+        </div>
       </GlassCard>
 
       {/* Grouped Transaction List */}
@@ -227,6 +345,8 @@ export default function TransactionsPage() {
               setSearch("");
               setTypeFilter("all");
               setCategoryFilter("All");
+              setDateFrom("");
+              setDateTo("");
             }}
             className="mt-4 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-white/[0.1] cursor-pointer"
           >
@@ -254,7 +374,7 @@ export default function TransactionsPage() {
                     transaction={tx}
                     runningBalance={tx.runningBalance}
                     hideBalance={settings.hideBalance}
-                    onDelete={deleteTransaction}
+                    onDelete={requestDelete}
                     index={idx}
                   />
                 ))}
@@ -263,6 +383,74 @@ export default function TransactionsPage() {
           ))}
         </div>
       )}
+
+      {/* Delete Confirmation */}
+      <GlassSheetModal
+        open={Boolean(pendingDelete)}
+        onOpenChange={(open) => {
+          if (!open && !isDeleting) setPendingDelete(null);
+        }}
+        title="Delete transaction?"
+        description="Your available balance and monthly totals will be recalculated."
+      >
+        {pendingDelete ? (
+          <div className="space-y-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-medium text-white">
+                    {pendingDelete.title}
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    {pendingDelete.category} •{" "}
+                    {formatFullDate(pendingDelete.date)}
+                  </p>
+                </div>
+                <p
+                  className={cn(
+                    "shrink-0 text-sm font-semibold tabular-nums",
+                    pendingDelete.type === "income"
+                      ? "text-emerald-300"
+                      : "text-slate-100"
+                  )}
+                >
+                  {pendingDelete.type === "income" ? "+" : "−"}
+                  {formatINR(pendingDelete.amount, false)}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5 rounded-2xl border border-rose-400/25 bg-rose-500/[0.08] p-3.5 text-xs leading-relaxed text-rose-100/90">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+              <span>
+                This removes the encrypted transaction from this device and
+                cannot be undone.
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <Button
+                type="button"
+                variant="glass"
+                className="flex-1"
+                onClick={() => setPendingDelete(null)}
+                disabled={isDeleting}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                className="flex-1"
+                onClick={confirmDelete}
+                disabled={isDeleting}
+              >
+                {isDeleting ? "Deleting..." : "Delete Transaction"}
+              </Button>
+            </div>
+          </div>
+        ) : null}
+      </GlassSheetModal>
     </PageTransition>
   );
 }

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070e" />
+    <meta name="robots" content="noindex" />
+    <title>VAULT — Offline</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #05070e;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --line: rgba(255, 255, 255, 0.1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        min-height: 100%;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(60% 50% at 15% 0%, rgba(139, 92, 246, 0.2), transparent 70%),
+          radial-gradient(50% 45% at 90% 100%, rgba(34, 211, 238, 0.14), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      main {
+        width: min(100%, 420px);
+        padding: 32px 26px;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.035);
+        box-shadow:
+          0 28px 70px -30px rgba(0, 0, 0, 0.9),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(24px);
+        text-align: center;
+      }
+      .icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 20px;
+        margin: 0 auto 22px;
+        border: 1px solid rgba(196, 181, 253, 0.32);
+        box-shadow: 0 10px 30px -12px rgba(139, 92, 246, 0.7);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 11px;
+        border: 1px solid rgba(251, 191, 36, 0.25);
+        border-radius: 999px;
+        background: rgba(245, 158, 11, 0.1);
+        color: #fde68a;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #fbbf24;
+      }
+      h1 {
+        margin: 18px 0 8px;
+        font-size: 25px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+      .actions {
+        display: grid;
+        gap: 10px;
+        margin-top: 26px;
+      }
+      a,
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 46px;
+        border-radius: 15px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .primary {
+        border: 1px solid rgba(167, 139, 250, 0.4);
+        background: rgba(139, 92, 246, 0.55);
+        color: #fff;
+        box-shadow: 0 10px 26px -12px rgba(139, 92, 246, 0.9);
+      }
+      .secondary {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.045);
+        color: #e2e8f0;
+      }
+      .note {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        font-size: 11px;
+        color: #64748b;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        main {
+          animation: enter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes enter {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img
+        class="icon"
+        src="/icons/icon-192.png"
+        width="68"
+        height="68"
+        alt="VAULT app icon"
+      />
+      <span class="badge"><span class="dot"></span> Offline</span>
+      <h1>VAULT is offline</h1>
+      <p>
+        This page has not been cached yet. Your encrypted financial records are
+        still safely stored on this device.
+      </p>
+      <div class="actions">
+        <a class="primary" href="/">Open VAULT</a>
+        <button class="secondary" type="button" id="retry">Try again</button>
+      </div>
+      <p class="note">
+        Reconnect once to refresh the offline app shell. VAULT never stores your
+        passwords, encryption keys, or decrypted records in the cache.
+      </p>
+    </main>
+    <script>
+      document.getElementById("retry").addEventListener("click", function () {
+        window.location.reload();
+      });
+    </script>
+  </body>
+</html>

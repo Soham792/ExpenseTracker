@@ -26,6 +26,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useVault } from "@/context/vault-context";
 import { cn, formatINR, formatINRCompact } from "@/lib/utils";
+import { toast } from "@/stores/toast-store";
 
 interface ComparisonTooltipProps {
   active?: boolean;
@@ -69,6 +70,7 @@ export default function SavingsPage() {
   const { isHydrated, metrics, settings, setSavingsGoal } = useVault();
   const [editingGoal, setEditingGoal] = useState(false);
   const [goalDraft, setGoalDraft] = useState(String(settings.savingsGoal));
+  const [goalError, setGoalError] = useState<string | null>(null);
 
   const goal = settings.savingsGoal;
   const progressPct =
@@ -77,13 +79,28 @@ export default function SavingsPage() {
       : 0;
   const remainingToGoal = Math.max(0, goal - metrics.totalSavings);
 
-  const handleSaveGoal = (e: React.FormEvent) => {
+  const handleSaveGoal = async (e: React.FormEvent) => {
     e.preventDefault();
+    setGoalError(null);
     const parsed = Number(goalDraft);
-    if (Number.isFinite(parsed) && parsed > 0) {
-      setSavingsGoal(Math.round(parsed));
+    if (!Number.isFinite(parsed) || parsed <= 0) {
+      setGoalError("Enter a savings goal greater than ₹0.");
+      return;
     }
-    setEditingGoal(false);
+
+    try {
+      await setSavingsGoal(parsed);
+      toast("Savings goal updated", {
+        description: `Target set to ${formatINR(parsed, false)}.`,
+        variant: "success",
+      });
+      setEditingGoal(false);
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Unable to update savings goal.";
+      setGoalError(message);
+      toast("Goal not updated", { description: message, variant: "error" });
+    }
   };
 
   if (!isHydrated) {
@@ -152,9 +169,13 @@ export default function SavingsPage() {
                     min="100"
                     step="100"
                     value={goalDraft}
-                    onChange={(e) => setGoalDraft(e.target.value)}
+                    onChange={(e) => {
+                      setGoalDraft(e.target.value);
+                      if (goalError) setGoalError(null);
+                    }}
                     className="h-9 pl-7 text-xs tabular-nums"
                     aria-label="Savings goal in INR"
+                    aria-invalid={Boolean(goalError)}
                     autoFocus
                   />
                 </div>
@@ -187,6 +208,10 @@ export default function SavingsPage() {
                 </button>
               </div>
             )}
+
+            {goalError ? (
+              <p className="text-xs text-rose-300">{goalError}</p>
+            ) : null}
 
             <p className="text-xs text-slate-400">
               {remainingToGoal === 0

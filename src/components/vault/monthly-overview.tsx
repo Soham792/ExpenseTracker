@@ -6,9 +6,10 @@ import { GlassCard } from "@/components/vault/glass-card";
 import { AnimatedNumber } from "@/components/vault/animated-number";
 import { useVault } from "@/context/vault-context";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatMonthLabel } from "@/lib/utils";
 
 export function MonthlyOverview() {
-  const { isHydrated, metrics, settings } = useVault();
+  const { isHydrated, metrics, settings, referenceDate } = useVault();
 
   if (!isHydrated) {
     return (
@@ -63,7 +64,9 @@ export function MonthlyOverview() {
         >
           Monthly Overview
         </h2>
-        <span className="text-[11px] text-slate-500">30-day cycle</span>
+        <span className="text-[11px] text-slate-500">
+          {formatMonthLabel(referenceDate)}
+        </span>
       </div>
 
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">

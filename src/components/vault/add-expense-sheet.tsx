@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { useVault } from "@/context/vault-context";
 import { ALL_EXPENSE_CATEGORIES, CATEGORY_META } from "@/lib/categories";
 import { cn, toISODateLocal } from "@/lib/utils";
+import { toast } from "@/stores/toast-store";
 import type { ExpenseCategory } from "@/types/vault";
 
 export function AddExpenseSheet() {
@@ -32,10 +33,12 @@ export function AddExpenseSheet() {
   );
   const [date, setDate] = useState(referenceDate);
   const [note, setNote] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<{
     title?: string;
     amount?: string;
     date?: string;
+    form?: string;
   }>({});
 
   const activeCategory = categoryOptions.includes(category)
@@ -49,18 +52,24 @@ export function AddExpenseSheet() {
     setDate(toISODateLocal(new Date()));
     setNote("");
     setErrors({});
+    setIsSubmitting(false);
   };
 
   const handleOpenChange = (open: boolean) => {
+    if (isSubmitting) return;
     if (open) {
       resetForm();
     }
     setExpenseModalOpen(open);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const nextErrors: { title?: string; amount?: string; date?: string } = {};
+    const nextErrors: {
+      title?: string;
+      amount?: string;
+      date?: string;
+    } = {};
 
     if (!title.trim()) {
       nextErrors.title = "Enter an expense title.";
@@ -80,15 +89,30 @@ export function AddExpenseSheet() {
       return;
     }
 
-    addExpense({
-      title: title.trim(),
-      amount: Math.round(numericAmount * 100) / 100,
-      category: activeCategory,
-      date,
-      note: note.trim() || undefined,
-    });
-    resetForm();
-    setExpenseModalOpen(false);
+    setErrors({});
+    setIsSubmitting(true);
+    try {
+      await addExpense({
+        title: title.trim(),
+        amount: numericAmount,
+        category: activeCategory,
+        date,
+        note: note.trim() || undefined,
+      });
+      toast("Expense added", {
+        description: `${title.trim()} was encrypted and your balance updated.`,
+        variant: "success",
+      });
+      resetForm();
+      setExpenseModalOpen(false);
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Unable to save this expense.";
+      setErrors({ form: message });
+      toast("Expense not saved", { description: message, variant: "error" });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -209,17 +233,29 @@ export function AddExpenseSheet() {
           />
         </div>
 
+        {errors.form ? (
+          <p className="rounded-2xl border border-rose-400/25 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200">
+            {errors.form}
+          </p>
+        ) : null}
+
         <div className="flex items-center gap-3 pt-2">
           <Button
             type="button"
             variant="glass"
             className="flex-1"
             onClick={() => handleOpenChange(false)}
+            disabled={isSubmitting}
           >
             Cancel
           </Button>
-          <Button type="submit" variant="default" className="flex-1">
-            Add Expense
+          <Button
+            type="submit"
+            variant="default"
+            className="flex-1"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Encrypting..." : "Add Expense"}
           </Button>
         </div>
       </form>

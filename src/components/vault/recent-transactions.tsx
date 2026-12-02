@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useVault } from "@/context/vault-context";
 import { CORE_DASHBOARD_CATEGORIES } from "@/lib/categories";
-import { sortTransactionsDesc } from "@/lib/mock-data";
+import { sortTransactionsDesc } from "@/lib/calculations/finance";
 import { cn } from "@/lib/utils";
 import type { ExpenseCategory } from "@/types/vault";
 

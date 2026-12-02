@@ -107,13 +107,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </aside>
 
         {/* Main Content Viewport */}
-        <main className="flex-1 min-w-0 px-4 pt-4 pb-28 sm:px-6 sm:pt-6 lg:px-8 lg:pb-10">
+        <main className="flex-1 min-w-0 px-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)] pb-[calc(env(safe-area-inset-bottom,0px)+7rem)] sm:px-6 sm:pt-6 lg:px-8 lg:pb-10">
           <div className="mx-auto w-full max-w-3xl">{children}</div>
         </main>
       </div>
 
       {/* Mobile & Tablet Sticky Bottom Navigation */}
-      <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-3 pt-1 lg:hidden pointer-events-none">
+      <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] pt-1 lg:hidden pointer-events-none">
         <nav
           aria-label="Mobile navigation"
           className="pointer-events-auto mx-auto flex max-w-md items-center justify-between rounded-3xl border border-white/[0.12] bg-[#0a0f1d]/82 p-1.5 backdrop-blur-2xl shadow-[0_16px_40px_-8px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)]"

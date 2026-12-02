@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useVault } from "@/context/vault-context";
 import { cn, toISODateLocal } from "@/lib/utils";
+import { toast } from "@/stores/toast-store";
 
 const QUICK_SOURCES = ["Salary", "Freelance", "Refund", "Bonus", "Transfer"];
 
@@ -17,23 +18,30 @@ export function AddMoneySheet() {
   const [amount, setAmount] = useState("");
   const [source, setSource] = useState("");
   const [date, setDate] = useState(referenceDate);
-  const [errors, setErrors] = useState<{ amount?: string; date?: string }>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState<{
+    amount?: string;
+    date?: string;
+    form?: string;
+  }>({});
 
   const resetForm = () => {
     setAmount("");
     setSource("");
     setDate(toISODateLocal(new Date()));
     setErrors({});
+    setIsSubmitting(false);
   };
 
   const handleOpenChange = (open: boolean) => {
+    if (isSubmitting) return;
     if (open) {
       resetForm();
     }
     setMoneyModalOpen(open);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: { amount?: string; date?: string } = {};
 
@@ -51,13 +59,28 @@ export function AddMoneySheet() {
       return;
     }
 
-    addMoney({
-      amount: Math.round(numericAmount * 100) / 100,
-      source: source.trim() || undefined,
-      date,
-    });
-    resetForm();
-    setMoneyModalOpen(false);
+    setErrors({});
+    setIsSubmitting(true);
+    try {
+      await addMoney({
+        amount: numericAmount,
+        source: source.trim() || undefined,
+        date,
+      });
+      toast("Money added", {
+        description: "Income was encrypted and your available balance updated.",
+        variant: "success",
+      });
+      resetForm();
+      setMoneyModalOpen(false);
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Unable to save this income entry.";
+      setErrors({ form: message });
+      toast("Money not added", { description: message, variant: "error" });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -149,17 +172,29 @@ export function AddMoneySheet() {
           </div>
         </div>
 
+        {errors.form ? (
+          <p className="rounded-2xl border border-rose-400/25 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200">
+            {errors.form}
+          </p>
+        ) : null}
+
         <div className="flex items-center gap-3 pt-2">
           <Button
             type="button"
             variant="glass"
             className="flex-1"
             onClick={() => handleOpenChange(false)}
+            disabled={isSubmitting}
           >
             Cancel
           </Button>
-          <Button type="submit" variant="emerald" className="flex-1">
-            Add Money
+          <Button
+            type="submit"
+            variant="emerald"
+            className="flex-1"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Encrypting..." : "Add Money"}
           </Button>
         </div>
       </form>
