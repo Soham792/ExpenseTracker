@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { access, readFile, readdir, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildServiceWorker } from "./sw-template.mjs";
@@ -28,33 +28,33 @@ function toUrlPath(absolute, base) {
 }
 
 async function discoverShellRoutes() {
-  const appDir = path.join(NEXT_DIR, "server", "app");
-  const entries = await readdir(appDir, { withFileTypes: true });
-  const routes = [];
-
-  for (const entry of entries) {
-    if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
-    if (entry.name.startsWith("_")) continue;
-
-    const route =
-      entry.name === "index.html"
-        ? "/"
-        : "/" + entry.name.slice(0, -".html".length);
-    const rscFile = path.join(appDir, entry.name.replace(/\.html$/, ".rsc"));
-
-    try {
-      await access(rscFile);
-    } catch {
-      throw new Error(
-        `Missing RSC output for ${route}. Build the app with Next.js App Router before generating the service worker.`
-      );
-    }
-
-    routes.push(route);
+  // Vercel's Next adapter may move or omit the per-route HTML files from
+  // .next/server/app after prerendering. The prerender manifest is the build
+  // output that records which routes have a static/partial shell, independent
+  // of that adapter-specific filesystem layout.
+  const manifestPath = path.join(NEXT_DIR, "prerender-manifest.json");
+  let manifest;
+  try {
+    manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+  } catch (error) {
+    throw new Error(
+      `Could not read Next.js prerender manifest at ${manifestPath}. Run next build before generating the service worker.`,
+      { cause: error }
+    );
   }
 
+  const routes = Object.entries(manifest.routes ?? {})
+    .filter(([route, entry]) => {
+      if (entry?.routeType !== "page") return false;
+      if (route.startsWith("/_")) return false;
+      return entry.response === "complete";
+    })
+    .map(([route]) => route);
+
   if (!routes.includes("/")) {
-    throw new Error("Could not find the root app shell in .next/server/app.");
+    throw new Error(
+      `Could not find a prerendered root page in ${manifestPath}. Check the Next.js prerender manifest before generating the service worker.`
+    );
   }
 
   return routes.sort((a, b) => a.localeCompare(b));
