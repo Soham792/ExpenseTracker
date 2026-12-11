@@ -667,9 +667,11 @@ export default function SettingsPage() {
               <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-lavender-ink" />
               <p>
                 Your password derives a non-extractable AES-256 key with
-                PBKDF2-SHA256 and a unique random salt. The key is held in memory
-                only and is never written to IndexedDB, localStorage, or a
-                backup.
+                PBKDF2-SHA256 and a unique random salt. The key is held in
+                memory while you use VAULT. If you enable Keep me signed in, the
+                non-extractable key is stored in this browser&apos;s IndexedDB
+                so VAULT can reopen without your password; logging out removes
+                it. It is never written to a backup.
               </p>
             </div>
             <div className="flex items-start gap-3">

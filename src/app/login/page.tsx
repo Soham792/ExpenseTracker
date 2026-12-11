@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowRight, Eye, EyeOff, Lock, ShieldAlert } from "lucide-react";
+import { RememberToggle } from "@/components/auth/remember-toggle";
 import { GlassCard } from "@/components/vault/glass-card";
 import { VaultLogo } from "@/components/vault/vault-logo";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<{
     email?: string;
@@ -46,7 +48,7 @@ export default function LoginPage() {
 
     setErrors({});
     try {
-      await login(parsed.data);
+      await login(parsed.data, { remember });
       const nextStatus = useVaultStore.getState().authStatus;
       toast("Welcome back", {
         description:
@@ -155,6 +157,12 @@ export default function LoginPage() {
               ) : null}
             </div>
 
+            <RememberToggle
+              id="login-remember"
+              checked={remember}
+              onChange={setRemember}
+            />
+
             {errors.form ? (
               <div className="flex items-start gap-2 rounded-xl border-2 border-ink bg-blush px-3.5 py-2.5 text-xs font-medium text-blush-ink">
                 <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -182,7 +190,9 @@ export default function LoginPage() {
 
         <p className="px-2 text-center text-[11px] font-medium leading-relaxed text-ink-muted">
           Local-device authentication only. Accounts and AES-GCM encrypted
-          records live exclusively inside this browser&apos;s IndexedDB.
+          records live exclusively inside this browser&apos;s IndexedDB. With
+          Keep me signed in, the non-extractable key is also stored there until
+          you log out.
         </p>
       </motion.div>
     </div>

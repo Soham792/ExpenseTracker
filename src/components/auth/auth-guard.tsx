@@ -5,7 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, Lock, LogOut, ShieldCheck } from "lucide-react";
 import { AmbientBackground } from "@/components/vault/ambient-background";
+import { AppIntro } from "@/components/vault/app-intro";
 import { AppShell } from "@/components/vault/app-shell";
+import { RememberToggle } from "@/components/auth/remember-toggle";
 import { GlassCard } from "@/components/vault/glass-card";
 import { VaultLogo } from "@/components/vault/vault-logo";
 import { Button } from "@/components/ui/button";
@@ -32,6 +34,7 @@ function UnlockVaultScreen() {
 
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [remember, setRemember] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleUnlock = async (e: React.FormEvent) => {
@@ -42,7 +45,7 @@ function UnlockVaultScreen() {
       return;
     }
     try {
-      await unlockWithPassword(password);
+      await unlockWithPassword(password, { remember });
       toast("Vault unlocked", {
         description: "Your encrypted records are ready.",
         variant: "success",
@@ -85,8 +88,9 @@ function UnlockVaultScreen() {
           </div>
 
           <p className="mb-4 rounded-xl border-[1.5px] border-ink/15 bg-cream px-3.5 py-2.5 text-xs font-medium leading-relaxed text-ink-soft">
-            For security, your encryption key stays in memory only and clears on
-            page reload. Re-enter your password to decrypt your local records.
+            Your encryption key clears on page reload. Re-enter your password to
+            decrypt your local records, or keep yourself signed in on this
+            device to skip this step.
           </p>
 
           <form onSubmit={handleUnlock} className="space-y-4">
@@ -122,6 +126,12 @@ function UnlockVaultScreen() {
                 <p className="text-xs font-medium text-blush-ink">{error}</p>
               ) : null}
             </div>
+
+            <RememberToggle
+              id="unlock-remember"
+              checked={remember}
+              onChange={setRemember}
+            />
 
             <Button type="submit" className="w-full" disabled={isBusy}>
               <ShieldCheck className="h-4 w-4" />
@@ -259,6 +269,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <AppIntro />
       <AppShell>{children}</AppShell>
       <Toaster />
     </>

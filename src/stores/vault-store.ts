@@ -7,6 +7,12 @@ import {
   type FinancialMetrics,
 } from "@/lib/calculations/finance";
 import {
+  clearRememberedSession,
+  getRememberedSession,
+  saveRememberedSession,
+  type RememberedSession,
+} from "@/lib/auth/remembered-session";
+import {
   decryptBackupWithPassword,
   encryptBackupWithPassword,
 } from "@/lib/crypto/vault-crypto";
@@ -171,8 +177,14 @@ interface VaultStoreState {
     password: string;
     confirmPassword: string;
   }) => Promise<void>;
-  login: (input: { email: string; password: string }) => Promise<void>;
-  unlockWithPassword: (password: string) => Promise<void>;
+  login: (
+    input: { email: string; password: string },
+    options?: { remember?: boolean }
+  ) => Promise<void>;
+  unlockWithPassword: (
+    password: string,
+    options?: { remember?: boolean }
+  ) => Promise<void>;
   logout: () => void;
   completeOnboarding: (input: {
     initialSavings: number;
@@ -218,6 +230,56 @@ function computeDerived(
   };
 }
 
+type RestoredSessionState = Partial<VaultStoreState> | null;
+
+async function restoreRememberedSession(
+  user: AuthUser,
+  session: RememberedSession,
+  today: string
+): Promise<RestoredSessionState> {
+  try {
+    const wallet = await getDecryptedWallet(
+      user.id,
+      session.encryptionKey
+    );
+
+    if (!wallet) {
+      return {
+        authStatus: "needs_onboarding",
+        isHydrated: true,
+        referenceDate: today,
+        user,
+        encryptionKey: session.encryptionKey,
+        wallet: null,
+        transactions: [],
+        transactionsWithBalance: [],
+        settings: DEFAULT_SETTINGS,
+        metrics: computeFinancialMetrics([], today, 0),
+      };
+    }
+
+    const transactions = await getDecryptedTransactions(
+      user.id,
+      session.encryptionKey
+    );
+
+    return {
+      authStatus: "authenticated",
+      isHydrated: true,
+      referenceDate: today,
+      user,
+      encryptionKey: session.encryptionKey,
+      wallet,
+      transactions,
+      ...computeDerived(transactions, wallet, today),
+    };
+  } catch {
+    // The stored key no longer matches this account (or the records were
+    // replaced). Fall back to the password screen and forget the device key.
+    return null;
+  }
+}
+
 export const useVaultStore = create<VaultStoreState>((set, get) => ({
   authStatus: "initializing",
   isHydrated: false,
@@ -243,50 +305,83 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
 
     initPromise = (async () => {
       const today = toISODateLocal(new Date());
-      const session = readSessionIndicator();
-
-      if (!session) {
-        set({
-          authStatus: "unauthenticated",
-          isHydrated: true,
-          referenceDate: today,
-          user: null,
-          encryptionKey: null,
-          wallet: null,
-          transactions: [],
-          transactionsWithBalance: [],
-          settings: DEFAULT_SETTINGS,
-          metrics: computeFinancialMetrics([], today, 0),
-        });
-        return;
-      }
+      const emptyState = {
+        isHydrated: true,
+        referenceDate: today,
+        wallet: null,
+        transactions: [],
+        transactionsWithBalance: [],
+        settings: DEFAULT_SETTINGS,
+        metrics: computeFinancialMetrics([], today, 0),
+      };
 
       try {
-        const existingUser = await getUserById(session.userId);
-        if (!existingUser) {
-          clearSessionIndicator();
-          set({
-            authStatus: "unauthenticated",
-            isHydrated: true,
-            referenceDate: today,
-            user: null,
-          });
-          return;
+        const session = readSessionIndicator();
+        const remembered = await getRememberedSession(session?.userId);
+
+        if (session) {
+          const existingUser = await getUserById(session.userId);
+
+          if (!existingUser) {
+            clearSessionIndicator();
+          } else if (remembered) {
+            // Same-tab refresh with "Keep me signed in" enabled: reopen the
+            // vault with the key stored on this device.
+            const restored = await restoreRememberedSession(
+              existingUser,
+              remembered,
+              today
+            );
+            if (restored) {
+              writeSessionIndicator(existingUser);
+              set(restored);
+              return;
+            }
+            void clearRememberedSession();
+            set({
+              authStatus: "locked",
+              ...emptyState,
+              user: existingUser,
+              encryptionKey: null,
+            });
+            return;
+          } else {
+            // Session indicator exists from same browser tab refresh,
+            // but encryption key is never persisted and must be unlocked in memory.
+            set({
+              authStatus: "locked",
+              ...emptyState,
+              user: existingUser,
+              encryptionKey: null,
+            });
+            return;
+          }
         }
 
-        // Session indicator exists from same browser tab refresh,
-        // but encryption key is never persisted and must be unlocked in memory.
+        // No tab session: a remembered device session lets a reopened tab or
+        // browser start straight on the dashboard.
+        if (remembered) {
+          const existingUser = await getUserById(remembered.userId);
+          if (existingUser) {
+            const restored = await restoreRememberedSession(
+              existingUser,
+              remembered,
+              today
+            );
+            if (restored) {
+              writeSessionIndicator(existingUser);
+              set(restored);
+              return;
+            }
+          }
+          void clearRememberedSession();
+        }
+
         set({
-          authStatus: "locked",
-          isHydrated: true,
-          referenceDate: today,
-          user: existingUser,
+          authStatus: "unauthenticated",
+          ...emptyState,
+          user: null,
           encryptionKey: null,
-          wallet: null,
-          transactions: [],
-          transactionsWithBalance: [],
-          settings: DEFAULT_SETTINGS,
-          metrics: computeFinancialMetrics([], today, 0),
         });
       } catch {
         clearSessionIndicator();
@@ -319,6 +414,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       });
 
       writeSessionIndicator(user);
+      void clearRememberedSession();
 
       set({
         authStatus: "needs_onboarding",
@@ -337,7 +433,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
     }
   },
 
-  login: async (input) => {
+  login: async (input, options) => {
     const parsed = loginSchema.safeParse(input);
     if (!parsed.success) {
       throw new Error(parsed.error.issues[0]?.message ?? "Invalid login input.");
@@ -352,6 +448,12 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       });
 
       writeSessionIndicator(user);
+
+      if (options?.remember) {
+        await saveRememberedSession(user, encryptionKey);
+      } else {
+        await clearRememberedSession();
+      }
 
       const wallet = await getDecryptedWallet(user.id, encryptionKey);
       if (!wallet) {
@@ -390,16 +492,17 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
     }
   },
 
-  unlockWithPassword: async (password) => {
+  unlockWithPassword: async (password, options) => {
     const currentUser = get().user;
     if (!currentUser) {
       throw new Error("No active session found. Please log in again.");
     }
-    await get().login({ email: currentUser.email, password });
+    await get().login({ email: currentUser.email, password }, options);
   },
 
   logout: () => {
     clearSessionIndicator();
+    void clearRememberedSession();
     const today = toISODateLocal(new Date());
     set({
       authStatus: "unauthenticated",

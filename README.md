@@ -2,12 +2,14 @@
 
 VAULT is a personal finance dashboard for INR that runs entirely in the browser. Accounts, wallets, and transactions live in IndexedDB on the current device. Sensitive financial fields are encrypted with AES-GCM using a key derived from the user's password with PBKDF2; the key exists in memory only and is never written to storage.
 
-There is no backend, cloud database, or network synchronization. The glassmorphism interface, Framer Motion transitions, charts, filters, and responsive layouts remain intact.
+There is no backend, cloud database, or network synchronization. The pastel Neo-Brutalist interface, Framer Motion transitions, charts, filters, and responsive layouts remain intact.
 
 ## Features
 
 - Local signup, login, lock-on-refresh, and logout
+- Optional "Keep me signed in" that reopens the vault on this device without re-entering the password
 - One-time onboarding for an initial savings balance in INR
+- Branded app-opening animation before the dashboard appears
 - Encrypted wallet and transaction records, isolated per local account
 - Add Money and Add Expense flows backed by the real database
 - Dashboard balance, monthly totals, category chart, recent activity, and insights
@@ -85,9 +87,11 @@ The verifier only checks credentials. It cannot decrypt records without the AES 
 - AES-GCM-256 with a fresh random 12-byte IV for every encryption
 - Wallet and transaction sensitive data are stored as `{ iv, ciphertext }` Base64 payloads
 - The encryption key lives in the Zustand store in memory only
-- The key is never written to IndexedDB, localStorage, sessionStorage, cookies, or the backup file
+- The key is never written to IndexedDB, localStorage, sessionStorage, cookies, or the backup file unless the user opts into **Keep me signed in**
+- With **Keep me signed in**, the non-extractable AES key is stored in this browser's `vault_device_session_db` IndexedDB database so the vault can reopen without the password; logging out, or signing in without the option, removes it
 - `sessionStorage` holds only a session indicator (`userId`, `email`, `fullName`) so a same-tab refresh can show the unlock screen
-- Reloading locks the vault; logging out clears the session indicator and all in-memory decrypted data
+- Reloading with **Keep me signed in** enabled restores the device key and reopens the dashboard; otherwise the vault locks and the password is required
+- Logging out clears the session indicator, the remembered device key, and all in-memory decrypted data
 - Opening a new tab or reopening a closed tab starts at login
 
 ### What is not encrypted
@@ -115,8 +119,8 @@ Only one wallet can exist per user (`&userId`). Transactions always carry `userI
 1. **Signup** validates names/email/password, creates a salted password verifier, derives the in-memory AES key, and stores the user record.
 2. **Onboarding** accepts a non-negative initial savings amount and writes the encrypted wallet. The default savings goal is the greater of ₹75,000 or 125% of the initial savings.
 3. **Login** looks up the normalized email, re-derives the key, compares the verifier in constant time, then decrypts the wallet and transactions.
-4. **Refresh** finds the session indicator but no key, so it opens the lock screen and requires the password again.
-5. **Logout** clears the session indicator and resets the store. It does not delete the account or data.
+4. **Refresh** finds the session indicator. If **Keep me signed in** was enabled, the device key is restored from IndexedDB and the vault reopens; otherwise it opens the lock screen and requires the password again.
+5. **Logout** clears the session indicator, the remembered device key, and the store. It does not delete the account or data.
 6. **Route guard** sends unauthenticated users to `/login`, users with no wallet to `/onboarding`, authenticated users away from `/login` and `/signup`, and locked users to the unlock screen.
 
 ## Financial Rules
@@ -184,7 +188,9 @@ Latest verification in this workspace:
 - ESLint: passed
 - Unit tests: 32 passed across 5 files
 - Production build and service-worker generation: passed
-- PWA Playwright flow: manifest, icons, headers, Apple metadata, and simulated iPhone Safari guide passed; the later offline-status assertion timed out in the persistent-context run
+- Vault Playwright flow: signup, onboarding, ledger, backup/restore, refresh locking, logout, account isolation, mobile overflow, and tab-close behavior passed
+- PWA Playwright flow: manifest, icons, headers, Apple metadata, iPhone Safari guide, offline shell, offline sign-in, cache privacy, update consent, standalone mode, and mobile layout passed
+- Keep me signed in: verified across reload, a new tab, a browser restart, unlock-screen opt-in, and sign-out; the app-opening animation is skipped with reduced motion
 - Real-device Android/iOS checks: not available in this environment
 
 ## Scripts
@@ -220,7 +226,8 @@ e2e/                       Playwright browser flow
 
 - Accounts and data are local to one browser profile/device; there is no sync, cloud recovery, or account export beyond the encrypted backup.
 - Forgetting the password makes encrypted records unrecoverable.
-- Clearing IndexedDB/site data deletes accounts and financial records.
+- Clearing IndexedDB/site data deletes accounts, financial records, and any remembered device session.
+- **Keep me signed in** deliberately stores the non-extractable encryption key in this browser's IndexedDB. Anyone who can open this browser profile can unlock the vault without the password until the session is signed out or the site data is cleared.
 - The backup envelope reveals the source account email and timing metadata.
 - There is no live cross-tab synchronization; each tab authenticates independently.
 - This is a client-side security model. Malicious scripts running on the same origin while the vault is unlocked could access decrypted data, so the app should be served over HTTPS and without untrusted third-party scripts in production.
