@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useVault } from "@/context/vault-context";
-import { cn, toISODateLocal } from "@/lib/utils";
+import { toISODateLocal } from "@/lib/utils";
 import { toast } from "@/stores/toast-store";
 
 const QUICK_SOURCES = ["Salary", "Freelance", "Refund", "Bonus", "Transfer"];
@@ -91,11 +91,11 @@ export function AddMoneySheet() {
       description="Add income or deposits directly to your total savings."
     >
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="money-amount">Amount (INR)</Label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-emerald-300">
+              <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-mint-ink">
                 ₹
               </span>
               <Input
@@ -105,7 +105,7 @@ export function AddMoneySheet() {
                 step="0.01"
                 min="0.01"
                 placeholder="0.00"
-                className="pl-8 tabular-nums focus-visible:border-emerald-400/50 focus-visible:ring-emerald-500/20"
+                className="pl-8 font-semibold tabular-nums"
                 value={amount}
                 onChange={(e) => {
                   setAmount(e.target.value);
@@ -117,7 +117,9 @@ export function AddMoneySheet() {
               />
             </div>
             {errors.amount ? (
-              <p className="text-xs text-rose-300">{errors.amount}</p>
+              <p className="text-xs font-medium text-blush-ink">
+                {errors.amount}
+              </p>
             ) : null}
           </div>
 
@@ -131,18 +133,19 @@ export function AddMoneySheet() {
                 setDate(e.target.value);
                 if (errors.date) setErrors((p) => ({ ...p, date: undefined }));
               }}
-              className="[color-scheme:dark]"
               aria-invalid={Boolean(errors.date)}
             />
             {errors.date ? (
-              <p className="text-xs text-rose-300">{errors.date}</p>
+              <p className="text-xs font-medium text-blush-ink">
+                {errors.date}
+              </p>
             ) : null}
           </div>
         </div>
 
         <div className="space-y-2">
           <Label htmlFor="money-source">
-            Source <span className="text-slate-500 font-normal">(optional)</span>
+            Source <span className="font-normal text-ink-muted">(optional)</span>
           </Label>
           <Input
             id="money-source"
@@ -157,13 +160,9 @@ export function AddMoneySheet() {
                 <button
                   key={item}
                   type="button"
+                  data-active={selected}
                   onClick={() => setSource(selected ? "" : item)}
-                  className={cn(
-                    "rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
-                    selected
-                      ? "border-emerald-400/40 bg-emerald-500/20 text-emerald-200"
-                      : "border-white/[0.08] bg-white/[0.04] text-slate-400 hover:bg-white/[0.08] hover:text-slate-200"
-                  )}
+                  className="nb-chip px-3 py-1 text-xs data-[active=true]:bg-mint data-[active=true]:text-mint-ink"
                 >
                   {item}
                 </button>
@@ -173,7 +172,7 @@ export function AddMoneySheet() {
         </div>
 
         {errors.form ? (
-          <p className="rounded-2xl border border-rose-400/25 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200">
+          <p className="rounded-xl border-2 border-ink bg-blush px-3.5 py-2.5 text-xs font-medium text-blush-ink">
             {errors.form}
           </p>
         ) : null}

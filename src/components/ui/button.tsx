@@ -4,20 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a12] disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-45 disabled:shadow-none cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-violet-600/90 text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.65)] hover:bg-violet-500 border border-violet-400/30",
+          "border-2 border-ink bg-lavender text-ink shadow-brutal-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal hover:bg-lavender-strong/70 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
         emerald:
-          "bg-emerald-500/18 text-emerald-200 border border-emerald-400/25 hover:bg-emerald-500/28 shadow-[0_0_22px_-8px_rgba(16,185,129,0.5)]",
+          "border-2 border-ink bg-mint text-mint-ink shadow-brutal-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal hover:bg-mint-strong/70 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
         glass:
-          "bg-white/[0.06] text-slate-100 border border-white/[0.1] hover:bg-white/[0.11] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]",
+          "border-2 border-ink bg-card text-ink shadow-brutal-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal hover:bg-cream active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
         ghost:
-          "text-slate-300 hover:bg-white/[0.06] hover:text-white",
+          "border-2 border-transparent bg-transparent text-ink-soft hover:border-ink/15 hover:bg-ink/[0.05] hover:text-ink active:scale-[0.98]",
         destructive:
-          "bg-rose-500/15 text-rose-200 border border-rose-400/25 hover:bg-rose-500/25",
+          "border-2 border-ink bg-blush text-blush-ink shadow-brutal-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
       },
       size: {
         default: "h-11 px-4 py-2",

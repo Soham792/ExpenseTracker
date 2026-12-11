@@ -65,23 +65,26 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-dvh flex items-center justify-center px-4 py-10">
+    <div className="flex min-h-dvh items-center justify-center px-4 py-10">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-md space-y-6"
       >
-        <div className="flex flex-col items-center text-center gap-2">
+        <div className="flex flex-col items-center gap-2 text-center">
           <VaultLogo showSubtitle />
         </div>
 
-        <GlassCard padding="lg" highlight="violet">
+        <GlassCard
+          padding="lg"
+          className="bg-card shadow-brutal-lg"
+        >
           <div className="mb-5">
-            <h1 className="text-xl font-semibold tracking-tight text-white">
+            <h1 className="text-xl font-extrabold tracking-tight text-ink">
               Sign in to VAULT
             </h1>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs font-medium leading-relaxed text-ink-soft">
               Enter your credentials to decrypt your local financial records.
             </p>
           </div>
@@ -104,7 +107,9 @@ export default function LoginPage() {
                 aria-invalid={Boolean(errors.email)}
               />
               {errors.email ? (
-                <p className="text-xs text-rose-300">{errors.email}</p>
+                <p className="text-xs font-medium text-blush-ink">
+                  {errors.email}
+                </p>
               ) : null}
             </div>
 
@@ -134,7 +139,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted transition-colors hover:text-ink cursor-pointer"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -144,12 +149,14 @@ export default function LoginPage() {
                 </button>
               </div>
               {errors.password ? (
-                <p className="text-xs text-rose-300">{errors.password}</p>
+                <p className="text-xs font-medium text-blush-ink">
+                  {errors.password}
+                </p>
               ) : null}
             </div>
 
             {errors.form ? (
-              <div className="flex items-start gap-2 rounded-2xl border border-rose-400/25 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200">
+              <div className="flex items-start gap-2 rounded-xl border-2 border-ink bg-blush px-3.5 py-2.5 text-xs font-medium text-blush-ink">
                 <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 <span>{errors.form}</span>
               </div>
@@ -161,11 +168,11 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between text-xs text-slate-400">
+          <div className="mt-5 flex items-center justify-between gap-2 border-t-[1.5px] border-ink/10 pt-4 text-xs font-medium text-ink-soft">
             <span>New to VAULT on this device?</span>
             <Link
               href="/signup"
-              className="inline-flex items-center gap-1 font-medium text-violet-300 hover:text-violet-200"
+              className="inline-flex items-center gap-1 rounded-full px-1 font-bold text-lavender-ink transition-colors hover:text-ink"
             >
               Create account
               <ArrowRight className="h-3.5 w-3.5" />
@@ -173,7 +180,7 @@ export default function LoginPage() {
           </div>
         </GlassCard>
 
-        <p className="text-center text-[11px] leading-relaxed text-slate-500 px-2">
+        <p className="px-2 text-center text-[11px] font-medium leading-relaxed text-ink-muted">
           Local-device authentication only. Accounts and AES-GCM encrypted
           records live exclusively inside this browser&apos;s IndexedDB.
         </p>

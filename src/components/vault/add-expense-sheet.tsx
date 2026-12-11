@@ -137,15 +137,15 @@ export function AddExpenseSheet() {
             aria-invalid={Boolean(errors.title)}
           />
           {errors.title ? (
-            <p className="text-xs text-rose-300">{errors.title}</p>
+            <p className="text-xs font-medium text-blush-ink">{errors.title}</p>
           ) : null}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="expense-amount">Amount (INR)</Label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400">
+              <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-ink-soft">
                 ₹
               </span>
               <Input
@@ -166,7 +166,9 @@ export function AddExpenseSheet() {
               />
             </div>
             {errors.amount ? (
-              <p className="text-xs text-rose-300">{errors.amount}</p>
+              <p className="text-xs font-medium text-blush-ink">
+                {errors.amount}
+              </p>
             ) : null}
           </div>
 
@@ -180,18 +182,19 @@ export function AddExpenseSheet() {
                 setDate(e.target.value);
                 if (errors.date) setErrors((p) => ({ ...p, date: undefined }));
               }}
-              className="[color-scheme:dark]"
               aria-invalid={Boolean(errors.date)}
             />
             {errors.date ? (
-              <p className="text-xs text-rose-300">{errors.date}</p>
+              <p className="text-xs font-medium text-blush-ink">
+                {errors.date}
+              </p>
             ) : null}
           </div>
         </div>
 
         <div className="space-y-2">
           <Label>Category</Label>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-4 gap-1.5">
             {categoryOptions.map((cat) => {
               const meta = CATEGORY_META[cat];
               const Icon = meta.icon;
@@ -202,19 +205,19 @@ export function AddExpenseSheet() {
                   type="button"
                   onClick={() => setCategory(cat)}
                   className={cn(
-                    "flex flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-2.5 text-[11px] font-medium transition-all cursor-pointer",
+                    "flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 px-1 py-2.5 text-[10px] font-bold tracking-tight transition-all cursor-pointer sm:text-[11px]",
                     active
-                      ? "border-violet-400/50 bg-violet-500/20 text-white shadow-[0_0_20px_-6px_rgba(139,92,246,0.5)]"
-                      : "border-white/[0.08] bg-white/[0.03] text-slate-400 hover:bg-white/[0.07] hover:text-slate-200"
+                      ? "border-ink bg-lavender text-ink shadow-brutal-sm"
+                      : "border-ink/15 bg-cream text-ink-soft hover:border-ink/40 hover:bg-card hover:text-ink"
                   )}
                 >
                   <Icon
                     className={cn(
                       "h-4 w-4",
-                      active ? "text-violet-300" : "text-slate-400"
+                      active ? "text-ink" : "text-ink-soft"
                     )}
                   />
-                  <span className="truncate max-w-full">{cat}</span>
+                  <span className="max-w-full truncate">{cat}</span>
                 </button>
               );
             })}
@@ -223,7 +226,7 @@ export function AddExpenseSheet() {
 
         <div className="space-y-1.5">
           <Label htmlFor="expense-note">
-            Note <span className="text-slate-500 font-normal">(optional)</span>
+            Note <span className="font-normal text-ink-muted">(optional)</span>
           </Label>
           <Input
             id="expense-note"
@@ -234,7 +237,7 @@ export function AddExpenseSheet() {
         </div>
 
         {errors.form ? (
-          <p className="rounded-2xl border border-rose-400/25 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200">
+          <p className="rounded-xl border-2 border-ink bg-blush px-3.5 py-2.5 text-xs font-medium text-blush-ink">
             {errors.form}
           </p>
         ) : null}

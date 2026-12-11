@@ -45,9 +45,9 @@ const THEME_OPTIONS: Array<{
   label: string;
   swatch: string;
 }> = [
-  { id: "violet", label: "Midnight Violet", swatch: "bg-violet-500" },
-  { id: "cyan", label: "Arctic Cyan", swatch: "bg-cyan-400" },
-  { id: "emerald", label: "Obsidian Emerald", swatch: "bg-emerald-400" },
+  { id: "violet", label: "Lavender", swatch: "bg-lavender" },
+  { id: "cyan", label: "Sky", swatch: "bg-sky" },
+  { id: "emerald", label: "Mint", swatch: "bg-mint" },
 ];
 
 const MAX_BACKUP_BYTES = 15 * 1024 * 1024;
@@ -297,31 +297,29 @@ export default function SettingsPage() {
   return (
     <PageTransition>
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-white">
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-[1.9rem]">
           Settings
         </h1>
-        <p className="mt-0.5 text-sm text-slate-400">
+        <p className="mt-0.5 text-sm font-medium text-ink-soft">
           Manage your local account, backups, and vault preferences
         </p>
       </header>
 
       {/* Account */}
       <section className="space-y-2.5">
-        <h2 className="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-          Account
-        </h2>
+        <h2 className="nb-label px-1">Account</h2>
 
-        <GlassCard padding="lg" highlight="violet">
+        <GlassCard padding="lg" className="bg-lavender">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-violet-400/25 bg-gradient-to-br from-violet-500/25 to-cyan-500/15 text-violet-100">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-card text-ink shadow-brutal-sm">
                 <UserRound className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-white">
+                <p className="truncate text-sm font-extrabold text-ink">
                   {user?.fullName ?? "Local account"}
                 </p>
-                <p className="truncate text-xs text-slate-400">
+                <p className="truncate text-xs font-medium text-ink-soft">
                   {user?.email ?? "Stored on this device"}
                 </p>
               </div>
@@ -329,7 +327,7 @@ export default function SettingsPage() {
             <Badge variant="emerald">This device only</Badge>
           </div>
 
-          <p className="mt-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-400">
+          <p className="mt-4 rounded-xl border-[1.5px] border-ink/15 bg-card/70 px-3.5 py-2.5 text-[11px] font-medium leading-relaxed text-ink-soft">
             VAULT accounts are browser and device-specific. They are not synced
             to a server, so signing in on another browser or device requires a
             separate account and a backup import.
@@ -350,20 +348,18 @@ export default function SettingsPage() {
 
       {/* Preferences */}
       <section className="space-y-2.5">
-        <h2 className="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-          Preferences
-        </h2>
+        <h2 className="nb-label px-1">Preferences</h2>
 
-        <GlassCard padding="none" className="divide-y divide-white/[0.06]">
+        <GlassCard padding="none" className="divide-y-[1.5px] divide-ink/10">
           {/* Currency */}
-          <div className="flex items-center justify-between gap-4 px-4 sm:px-5 py-4">
+          <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-5">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-200">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-butter text-butter-ink">
                 <IndianRupee className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">Currency</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-sm font-bold text-ink">Currency</p>
+                <p className="text-xs font-medium text-ink-soft">
                   Primary display currency
                 </p>
               </div>
@@ -372,9 +368,9 @@ export default function SettingsPage() {
           </div>
 
           {/* Balance Visibility */}
-          <div className="flex items-center justify-between gap-4 px-4 sm:px-5 py-4">
+          <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-5">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-200">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-lavender text-lavender-ink">
                 {settings.hideBalance ? (
                   <EyeOff className="h-4 w-4" />
                 ) : (
@@ -382,10 +378,8 @@ export default function SettingsPage() {
                 )}
               </span>
               <div>
-                <p className="text-sm font-medium text-white">
-                  Hide balances
-                </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-sm font-bold text-ink">Hide balances</p>
+                <p className="text-xs font-medium text-ink-soft">
                   Mask savings and transaction amounts
                 </p>
               </div>
@@ -398,17 +392,15 @@ export default function SettingsPage() {
           </div>
 
           {/* Theme Appearance */}
-          <div className="px-4 sm:px-5 py-4 space-y-3">
+          <div className="space-y-3 px-4 py-4 sm:px-5">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-200">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-sky text-sky-ink">
                 <Palette className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">
-                  Theme appearance
-                </p>
-                <p className="text-xs text-slate-400">
-                  Dark glass ambient glow palette
+                <p className="text-sm font-bold text-ink">Theme appearance</p>
+                <p className="text-xs font-medium text-ink-soft">
+                  Soft pastel accent palette
                 </p>
               </div>
             </div>
@@ -422,14 +414,19 @@ export default function SettingsPage() {
                     type="button"
                     onClick={() => setThemeAccent(opt.id)}
                     className={cn(
-                      "flex items-center justify-center gap-2 rounded-2xl border px-2.5 py-2.5 text-xs font-medium transition-all cursor-pointer",
+                      "flex items-center justify-center gap-2 rounded-xl border-2 px-2.5 py-2.5 text-xs font-bold transition-all cursor-pointer",
                       selected
-                        ? "border-white/25 bg-white/[0.1] text-white"
-                        : "border-white/[0.07] bg-white/[0.03] text-slate-400 hover:bg-white/[0.07] hover:text-slate-200"
+                        ? "border-ink bg-lavender text-ink shadow-brutal-sm"
+                        : "border-ink/15 bg-cream text-ink-soft hover:border-ink/40 hover:bg-card hover:text-ink"
                     )}
                   >
-                    <span className={cn("h-2.5 w-2.5 rounded-full", opt.swatch)} />
-                    <span className="truncate">{opt.label.split(" ")[1]}</span>
+                    <span
+                      className={cn(
+                        "h-2.5 w-2.5 rounded-full border border-ink/40",
+                        opt.swatch
+                      )}
+                    />
+                    <span className="truncate">{opt.label}</span>
                   </button>
                 );
               })}
@@ -440,44 +437,40 @@ export default function SettingsPage() {
           <button
             type="button"
             onClick={() => setCategoriesOpen(true)}
-            className="flex w-full items-center justify-between gap-4 px-4 sm:px-5 py-4 text-left transition-colors hover:bg-white/[0.03] cursor-pointer"
+            className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition-colors hover:bg-cream sm:px-5 cursor-pointer"
           >
             <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-200">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-mint text-mint-ink">
                 <Tags className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">
-                  Manage categories
-                </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-sm font-bold text-ink">Manage categories</p>
+                <p className="text-xs font-medium text-ink-soft">
                   {activeCategoryCount} of {ALL_EXPENSE_CATEGORIES.length}{" "}
                   expense categories active
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-slate-500" />
+            <ChevronRight className="h-4 w-4 text-ink-muted" />
           </button>
         </GlassCard>
       </section>
 
       {/* Backup & Data */}
       <section className="space-y-2.5">
-        <h2 className="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-          Backup &amp; data
-        </h2>
+        <h2 className="nb-label px-1">Backup &amp; data</h2>
 
-        <GlassCard padding="none" className="divide-y divide-white/[0.06]">
-          <div className="flex flex-col gap-3 px-4 sm:px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <GlassCard padding="none" className="divide-y-[1.5px] divide-ink/10">
+          <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-500/10 text-emerald-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-mint text-mint-ink">
                 <Download className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-bold text-ink">
                   Export encrypted backup
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs font-medium text-ink-soft">
                   Download an AES-GCM encrypted JSON copy of your vault
                 </p>
               </div>
@@ -493,16 +486,14 @@ export default function SettingsPage() {
             </Button>
           </div>
 
-          <div className="flex flex-col gap-3 px-4 sm:px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-500/10 text-cyan-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-sky text-sky-ink">
                 <Upload className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">
-                  Import backup
-                </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-sm font-bold text-ink">Import backup</p>
+                <p className="text-xs font-medium text-ink-soft">
                   Restore an encrypted backup and replace current local data
                 </p>
               </div>
@@ -518,16 +509,14 @@ export default function SettingsPage() {
             </Button>
           </div>
 
-          <div className="flex flex-col gap-3 px-4 sm:px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-rose-400/20 bg-rose-500/10 text-rose-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-blush text-blush-ink">
                 <RotateCcw className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">
-                  Reset vault data
-                </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-sm font-bold text-ink">Reset vault data</p>
+                <p className="text-xs font-medium text-ink-soft">
                   Delete all transactions and reset initial savings to ₹0.00
                 </p>
               </div>
@@ -547,19 +536,17 @@ export default function SettingsPage() {
 
       {/* App & offline */}
       <section className="space-y-2.5">
-        <h2 className="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-          App &amp; offline
-        </h2>
+        <h2 className="nb-label px-1">App &amp; offline</h2>
 
-        <GlassCard padding="none" className="divide-y divide-white/[0.06]">
-          <div className="flex flex-col gap-3 px-4 sm:px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <GlassCard padding="none" className="divide-y-[1.5px] divide-ink/10">
+          <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-lavender text-lavender-ink">
                 <Smartphone className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">Install VAULT</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-sm font-bold text-ink">Install VAULT</p>
+                <p className="text-xs font-medium text-ink-soft">
                   {isStandalone
                     ? "VAULT is installed and running in standalone mode."
                     : canInstall
@@ -579,9 +566,9 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 px-4 sm:px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-500/10 text-cyan-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-sky text-sky-ink">
                 {isOnline ? (
                   <Wifi className="h-4 w-4" />
                 ) : (
@@ -589,8 +576,10 @@ export default function SettingsPage() {
                 )}
               </span>
               <div>
-                <p className="text-sm font-medium text-white">Offline access</p>
-                <p className="text-xs text-slate-400">{offlineStatusCopy}</p>
+                <p className="text-sm font-bold text-ink">Offline access</p>
+                <p className="text-xs font-medium text-ink-soft">
+                  {offlineStatusCopy}
+                </p>
               </div>
             </div>
             <Badge
@@ -607,14 +596,14 @@ export default function SettingsPage() {
             </Badge>
           </div>
 
-          <div className="flex flex-col gap-3 px-4 sm:px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-500/10 text-amber-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-butter text-butter-ink">
                 <RefreshCw className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">App updates</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-sm font-bold text-ink">App updates</p>
+                <p className="text-xs font-medium text-ink-soft">
                   {updateAvailable
                     ? "A new version is ready. IndexedDB records are preserved."
                     : "Updates wait for your approval before refreshing."}
@@ -658,8 +647,8 @@ export default function SettingsPage() {
           </div>
         </GlassCard>
 
-        <div className="flex items-start gap-2.5 px-1 pt-0.5 text-[11px] leading-relaxed text-slate-500">
-          <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300/70" />
+        <div className="flex items-start gap-2.5 px-1 pt-0.5 text-[11px] font-medium leading-relaxed text-ink-muted">
+          <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint-ink" />
           <p>
             Offline caches store only the public app shell, icons, and fonts.
             Passwords, encryption keys, decrypted records, transaction data, and
@@ -670,14 +659,12 @@ export default function SettingsPage() {
 
       {/* Security */}
       <section className="space-y-2.5">
-        <h2 className="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-          Security
-        </h2>
+        <h2 className="nb-label px-1">Security</h2>
 
         <GlassCard padding="lg">
-          <div className="space-y-3.5 text-xs leading-relaxed text-slate-400">
+          <div className="space-y-3.5 text-xs font-medium leading-relaxed text-ink-soft">
             <div className="flex items-start gap-3">
-              <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-violet-300" />
+              <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-lavender-ink" />
               <p>
                 Your password derives a non-extractable AES-256 key with
                 PBKDF2-SHA256 and a unique random salt. The key is held in memory
@@ -686,7 +673,7 @@ export default function SettingsPage() {
               </p>
             </div>
             <div className="flex items-start gap-3">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-butter-ink" />
               <p>
                 If you forget your password, your encrypted financial records may
                 be permanently unrecoverable. VAULT cannot reset it or recover
@@ -694,7 +681,7 @@ export default function SettingsPage() {
               </p>
             </div>
             <div className="flex items-start gap-3">
-              <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />
+              <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-sky-ink" />
               <p>
                 Clearing this browser&apos;s site data or IndexedDB permanently
                 deletes local accounts and records. Export an encrypted backup
@@ -707,17 +694,15 @@ export default function SettingsPage() {
 
       {/* About VAULT */}
       <section className="space-y-2.5">
-        <h2 className="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-          About VAULT
-        </h2>
+        <h2 className="nb-label px-1">About VAULT</h2>
 
-        <GlassCard padding="lg" highlight="violet">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <GlassCard padding="lg" className="bg-mint">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <VaultLogo showSubtitle />
             <Badge variant="muted">v1.0 • Local Encrypted Vault</Badge>
           </div>
-          <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5 text-xs text-slate-400">
-            <Shield className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />
+          <div className="mt-4 flex items-start gap-2.5 rounded-xl border-[1.5px] border-ink/15 bg-card/70 p-3.5 text-xs font-medium text-ink-soft">
+            <Shield className="mt-0.5 h-4 w-4 shrink-0 text-mint-ink" />
             <p>
               Your transactions and preferences stay in this browser&apos;s
               IndexedDB. No external servers, cloud databases, or APIs are
@@ -742,22 +727,19 @@ export default function SettingsPage() {
             return (
               <div
                 key={cat}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-2.5"
+                className="flex items-center justify-between gap-3 rounded-xl border-[1.5px] border-ink/15 bg-cream px-3.5 py-2.5"
               >
                 <div className="flex items-center gap-3">
                   <span
                     className={cn(
-                      "flex h-8 w-8 items-center justify-center rounded-xl border",
+                      "flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] border-ink shadow-[1.5px_1.5px_0_0_#16151c]",
                       meta.badgeBg,
-                      meta.badgeText,
-                      meta.badgeBorder
+                      meta.badgeText
                     )}
                   >
                     <Icon className="h-4 w-4" />
                   </span>
-                  <span className="text-sm font-medium text-slate-100">
-                    {cat}
-                  </span>
+                  <span className="text-sm font-bold text-ink">{cat}</span>
                 </div>
                 <Switch
                   checked={isActive}
@@ -809,7 +791,7 @@ export default function SettingsPage() {
                 aria-label={
                   showExportPassword ? "Hide password" : "Show password"
                 }
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink cursor-pointer"
               >
                 {showExportPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -835,8 +817,8 @@ export default function SettingsPage() {
             />
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-2xl border border-amber-400/20 bg-amber-500/[0.07] p-3 text-[11px] leading-relaxed text-amber-100/90">
-            <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+          <div className="flex items-start gap-2.5 rounded-xl border-[1.5px] border-ink/25 bg-butter/60 p-3 text-[11px] font-medium leading-relaxed text-butter-ink">
+            <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>
               The downloaded file is encrypted with this backup password, not
               your account password. If you lose this password, the backup
@@ -845,7 +827,7 @@ export default function SettingsPage() {
           </div>
 
           {exportError ? (
-            <p className="rounded-2xl border border-rose-400/25 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200">
+            <p className="rounded-xl border-2 border-ink bg-blush px-3.5 py-2.5 text-xs font-medium text-blush-ink">
               {exportError}
             </p>
           ) : null}
@@ -885,10 +867,10 @@ export default function SettingsPage() {
             <Label>Backup file</Label>
             <label
               className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed px-3.5 py-3 text-xs transition-colors",
+                "flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed px-3.5 py-3 text-xs font-medium transition-colors",
                 importFile
-                  ? "border-cyan-400/35 bg-cyan-500/[0.08] text-cyan-100"
-                  : "border-white/[0.14] bg-white/[0.03] text-slate-400 hover:bg-white/[0.06]"
+                  ? "border-ink bg-sky/60 text-sky-ink"
+                  : "border-ink/25 bg-cream text-ink-soft hover:border-ink/50 hover:bg-card"
               )}
             >
               <Upload className="h-4 w-4 shrink-0" />
@@ -928,7 +910,7 @@ export default function SettingsPage() {
                 aria-label={
                   showImportPassword ? "Hide password" : "Show password"
                 }
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink cursor-pointer"
               >
                 {showImportPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -939,7 +921,7 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <label className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-rose-400/20 bg-rose-500/[0.06] p-3 text-[11px] leading-relaxed text-rose-100/90">
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border-[1.5px] border-ink/25 bg-blush/70 p-3 text-[11px] font-medium leading-relaxed text-blush-ink">
             <input
               type="checkbox"
               checked={importConfirmed}
@@ -947,7 +929,7 @@ export default function SettingsPage() {
                 setImportConfirmed(event.target.checked);
                 if (importError) setImportError(null);
               }}
-              className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-rose-400"
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#16151c]"
             />
             <span>
               I understand that importing replaces all transactions and wallet
@@ -957,7 +939,7 @@ export default function SettingsPage() {
           </label>
 
           {importError ? (
-            <p className="rounded-2xl border border-rose-400/25 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200">
+            <p className="rounded-xl border-2 border-ink bg-blush px-3.5 py-2.5 text-xs font-medium text-blush-ink">
               {importError}
             </p>
           ) : null}
@@ -995,8 +977,8 @@ export default function SettingsPage() {
         description="This permanently removes all transactions for this account."
       >
         <div className="space-y-4">
-          <div className="flex items-start gap-2.5 rounded-2xl border border-rose-400/25 bg-rose-500/[0.08] p-3.5 text-xs leading-relaxed text-rose-100/90">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+          <div className="flex items-start gap-2.5 rounded-xl border-2 border-ink bg-blush p-3.5 text-xs font-medium leading-relaxed text-blush-ink">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               Initial savings will be set to ₹0.00 and every transaction will be
               deleted. Your account and password remain unchanged. This action
@@ -1035,7 +1017,7 @@ export default function SettingsPage() {
         description="Your encrypted records stay in this browser."
       >
         <div className="space-y-4">
-          <p className="rounded-2xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-2.5 text-xs leading-relaxed text-slate-400">
+          <p className="rounded-xl border-[1.5px] border-ink/15 bg-cream px-3.5 py-2.5 text-xs font-medium leading-relaxed text-ink-soft">
             The in-memory encryption key and temporary session indicator will be
             cleared. You will need your password to unlock your records next
             time.
@@ -1062,7 +1044,6 @@ export default function SettingsPage() {
           </div>
         </div>
       </GlassSheetModal>
-
     </PageTransition>
   );
 }

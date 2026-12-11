@@ -45,73 +45,73 @@ export const CATEGORY_META: Record<ExpenseCategory, CategoryMeta> = {
   Food: {
     name: "Food",
     icon: Utensils,
-    chartColor: "#8b5cf6", // Electric Violet
-    badgeBg: "bg-violet-500/12",
-    badgeText: "text-violet-300",
-    badgeBorder: "border-violet-400/20",
+    chartColor: "#8b5cf6",
+    badgeBg: "bg-lavender",
+    badgeText: "text-lavender-ink",
+    badgeBorder: "border-ink/15",
   },
   Transport: {
     name: "Transport",
     icon: Car,
-    chartColor: "#22d3ee", // Soft Cyan
-    badgeBg: "bg-cyan-500/12",
-    badgeText: "text-cyan-300",
-    badgeBorder: "border-cyan-400/20",
+    chartColor: "#0ea5e9",
+    badgeBg: "bg-sky",
+    badgeText: "text-sky-ink",
+    badgeBorder: "border-ink/15",
   },
   Shopping: {
     name: "Shopping",
     icon: ShoppingBag,
-    chartColor: "#a78bfa", // Soft Lavender
-    badgeBg: "bg-purple-500/12",
-    badgeText: "text-purple-300",
-    badgeBorder: "border-purple-400/20",
+    chartColor: "#ec4899",
+    badgeBg: "bg-blush",
+    badgeText: "text-blush-ink",
+    badgeBorder: "border-ink/15",
   },
   Bills: {
     name: "Bills",
     icon: Receipt,
-    chartColor: "#38bdf8", // Sky Blue
-    badgeBg: "bg-sky-500/12",
-    badgeText: "text-sky-300",
-    badgeBorder: "border-sky-400/20",
+    chartColor: "#f59e0b",
+    badgeBg: "bg-butter",
+    badgeText: "text-butter-ink",
+    badgeBorder: "border-ink/15",
   },
   Entertainment: {
     name: "Entertainment",
     icon: Film,
-    chartColor: "#34d399", // Subtle Emerald
-    badgeBg: "bg-emerald-500/12",
-    badgeText: "text-emerald-300",
-    badgeBorder: "border-emerald-400/20",
+    chartColor: "#10b981",
+    badgeBg: "bg-mint",
+    badgeText: "text-mint-ink",
+    badgeBorder: "border-ink/15",
   },
   Health: {
     name: "Health",
     icon: HeartPulse,
-    chartColor: "#2dd4bf", // Teal
-    badgeBg: "bg-teal-500/12",
-    badgeText: "text-teal-300",
-    badgeBorder: "border-teal-400/20",
+    chartColor: "#14b8a6",
+    badgeBg: "bg-mint",
+    badgeText: "text-mint-ink",
+    badgeBorder: "border-ink/15",
   },
   Education: {
     name: "Education",
     icon: GraduationCap,
-    chartColor: "#60a5fa", // Soft Blue
-    badgeBg: "bg-blue-500/12",
-    badgeText: "text-blue-300",
-    badgeBorder: "border-blue-400/20",
+    chartColor: "#6366f1",
+    badgeBg: "bg-sky",
+    badgeText: "text-sky-ink",
+    badgeBorder: "border-ink/15",
   },
   Other: {
     name: "Other",
     icon: Sparkles,
-    chartColor: "#94a3b8", // Cool Slate
-    badgeBg: "bg-slate-400/12",
-    badgeText: "text-slate-300",
-    badgeBorder: "border-slate-400/20",
+    chartColor: "#78716c",
+    badgeBg: "bg-cream",
+    badgeText: "text-ink-soft",
+    badgeBorder: "border-ink/15",
   },
 };
 
 export const INCOME_META = {
   label: "Money Added",
   icon: ArrowDownLeft,
-  badgeBg: "bg-emerald-500/14",
-  badgeText: "text-emerald-300",
-  badgeBorder: "border-emerald-400/25",
+  badgeBg: "bg-mint",
+  badgeText: "text-mint-ink",
+  badgeBorder: "border-ink/15",
 };

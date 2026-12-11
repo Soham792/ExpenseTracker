@@ -43,21 +43,21 @@ function ComparisonTooltip({
 }: ComparisonTooltipProps) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="rounded-2xl border border-white/15 bg-[#0b1120]/95 px-3.5 py-2.5 backdrop-blur-xl shadow-2xl space-y-1.5">
-      <p className="text-xs font-semibold text-white">{label}</p>
+    <div className="space-y-1.5 rounded-xl border-2 border-ink bg-card px-3.5 py-2.5 shadow-brutal-sm">
+      <p className="text-xs font-extrabold text-ink">{label}</p>
       {payload.map((entry) => (
         <div
           key={entry.name}
           className="flex items-center justify-between gap-4 text-xs"
         >
-          <span className="flex items-center gap-1.5 text-slate-300">
+          <span className="flex items-center gap-1.5 font-medium text-ink-soft">
             <span
-              className="h-2 w-2 rounded-full"
+              className="h-2 w-2 rounded-full border border-ink/40"
               style={{ backgroundColor: entry.color }}
             />
             {entry.name}
           </span>
-          <span className="font-semibold text-white tabular-nums">
+          <span className="font-bold text-ink tabular-nums">
             {hideBalance ? "₹••••" : formatINR(entry.value, false)}
           </span>
         </div>
@@ -107,15 +107,15 @@ export default function SavingsPage() {
     return (
       <PageTransition>
         <Skeleton className="h-14 w-56 rounded-2xl" />
-        <Skeleton className="h-52 w-full rounded-3xl" />
-        <Skeleton className="h-64 w-full rounded-3xl" />
+        <Skeleton className="h-52 w-full rounded-[1.75rem]" />
+        <Skeleton className="h-64 w-full rounded-[1.75rem]" />
       </PageTransition>
     );
   }
 
   // SVG Radial Ring geometry
-  const ringSize = 112;
-  const strokeWidth = 9;
+  const ringSize = 120;
+  const strokeWidth = 10;
   const radius = (ringSize - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset =
@@ -125,29 +125,29 @@ export default function SavingsPage() {
     <PageTransition>
       <header className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-white">
+          <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-[1.9rem]">
             Savings
           </h1>
-          <p className="mt-0.5 text-sm text-slate-400">
+          <p className="mt-0.5 text-sm font-medium text-ink-soft">
             Track your net savings, rate, and monthly habits
           </p>
         </div>
       </header>
 
       {/* Hero Savings Progress Card */}
-      <GlassCard padding="lg" highlight="violet">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-3 flex-1">
+      <GlassCard padding="lg" className="bg-lavender">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <div className="flex-1 space-y-3">
             <div className="flex items-center gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-500/15 text-violet-300">
-                <Wallet className="h-3.5 w-3.5" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] border-ink bg-card text-ink shadow-[1.5px_1.5px_0_0_#16151c]">
+                <Wallet className="h-4 w-4" />
               </span>
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">
                 Current Savings
               </span>
             </div>
 
-            <div className="text-3xl sm:text-4xl font-semibold tracking-tight text-white tabular-nums">
+            <div className="text-3xl font-extrabold tracking-tight text-ink tabular-nums sm:text-4xl">
               <AnimatedNumber
                 value={metrics.totalSavings}
                 decimals
@@ -158,10 +158,10 @@ export default function SavingsPage() {
             {editingGoal ? (
               <form
                 onSubmit={handleSaveGoal}
-                className="flex items-center gap-2 max-w-xs"
+                className="flex max-w-xs items-center gap-2"
               >
                 <div className="relative flex-1">
-                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">
+                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-ink-soft">
                     ₹
                   </span>
                   <Input
@@ -173,7 +173,7 @@ export default function SavingsPage() {
                       setGoalDraft(e.target.value);
                       if (goalError) setGoalError(null);
                     }}
-                    className="h-9 pl-7 text-xs tabular-nums"
+                    className="h-9 rounded-lg bg-card pl-7 text-xs tabular-nums"
                     aria-label="Savings goal in INR"
                     aria-invalid={Boolean(goalError)}
                     autoFocus
@@ -182,16 +182,16 @@ export default function SavingsPage() {
                 <button
                   type="submit"
                   aria-label="Save goal"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30 cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-ink bg-mint text-mint-ink shadow-brutal-sm transition-all hover:-translate-y-px hover:shadow-brutal active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
                 >
                   <Check className="h-4 w-4" />
                 </button>
               </form>
             ) : (
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-soft">
                 <span>
                   Target:{" "}
-                  <span className="font-medium text-slate-200 tabular-nums">
+                  <span className="font-bold text-ink tabular-nums">
                     {settings.hideBalance ? "₹••••" : formatINR(goal, false)}
                   </span>
                 </span>
@@ -201,7 +201,7 @@ export default function SavingsPage() {
                     setGoalDraft(String(goal));
                     setEditingGoal(true);
                   }}
-                  className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[11px] text-slate-300 hover:bg-white/[0.08] hover:text-white cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-ink/25 bg-card px-2 py-0.5 text-[11px] font-bold text-ink transition-all hover:border-ink hover:shadow-[1.5px_1.5px_0_0_#16151c] cursor-pointer"
                 >
                   <Pencil className="h-2.5 w-2.5" />
                   Edit goal
@@ -210,10 +210,10 @@ export default function SavingsPage() {
             )}
 
             {goalError ? (
-              <p className="text-xs text-rose-300">{goalError}</p>
+              <p className="text-xs font-medium text-blush-ink">{goalError}</p>
             ) : null}
 
-            <p className="text-xs text-slate-400">
+            <p className="text-xs font-medium text-ink-soft">
               {remainingToGoal === 0
                 ? "Target reached — your vault goal is 100% funded."
                 : settings.hideBalance
@@ -224,7 +224,7 @@ export default function SavingsPage() {
 
           {/* Radial Progress Visualization */}
           <div className="flex items-center justify-center sm:justify-end">
-            <div className="relative flex items-center justify-center">
+            <div className="relative flex items-center justify-center rounded-full border-2 border-ink bg-card p-1.5 shadow-brutal-sm">
               <svg
                 width={ringSize}
                 height={ringSize}
@@ -240,8 +240,8 @@ export default function SavingsPage() {
                     y2="100%"
                   >
                     <stop offset="0%" stopColor="#8b5cf6" />
-                    <stop offset="55%" stopColor="#22d3ee" />
-                    <stop offset="100%" stopColor="#34d399" />
+                    <stop offset="55%" stopColor="#0ea5e9" />
+                    <stop offset="100%" stopColor="#10b981" />
                   </linearGradient>
                 </defs>
                 <circle
@@ -249,7 +249,7 @@ export default function SavingsPage() {
                   cy={ringSize / 2}
                   r={radius}
                   fill="transparent"
-                  stroke="rgba(255,255,255,0.08)"
+                  stroke="rgba(22,21,28,0.1)"
                   strokeWidth={strokeWidth}
                 />
                 <motion.circle
@@ -267,10 +267,10 @@ export default function SavingsPage() {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="text-xl font-semibold text-white tabular-nums">
+                <span className="text-xl font-extrabold text-ink tabular-nums">
                   {progressPct}%
                 </span>
-                <span className="text-[10px] uppercase tracking-wider text-slate-400">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-ink-soft">
                   Goal
                 </span>
               </div>
@@ -280,68 +280,88 @@ export default function SavingsPage() {
       </GlassCard>
 
       {/* 4 Core Savings Metrics */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <GlassCard padding="sm" highlight="emerald" className="rounded-2xl">
-          <span className="text-[11px] font-medium text-slate-400">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <GlassCard
+          padding="sm"
+          className="rounded-2xl border-2 bg-mint shadow-brutal-sm"
+        >
+          <span className="text-[11px] font-bold text-ink-soft">
             Total Added
           </span>
-          <div className="mt-1.5 text-base sm:text-lg font-semibold text-emerald-200 tabular-nums">
+          <div className="mt-1.5 text-base font-extrabold text-mint-ink tabular-nums sm:text-lg">
             <AnimatedNumber
               value={metrics.totalAddedAllTime}
               decimals={false}
               hidden={settings.hideBalance}
             />
           </div>
-          <span className="text-[11px] text-slate-500">All recorded</span>
+          <span className="text-[11px] font-medium text-ink-soft">
+            All recorded
+          </span>
         </GlassCard>
 
-        <GlassCard padding="sm" highlight="cyan" className="rounded-2xl">
-          <span className="text-[11px] font-medium text-slate-400">
+        <GlassCard
+          padding="sm"
+          className="rounded-2xl border-2 bg-sky shadow-brutal-sm"
+        >
+          <span className="text-[11px] font-bold text-ink-soft">
             Total Spent
           </span>
-          <div className="mt-1.5 text-base sm:text-lg font-semibold text-white tabular-nums">
+          <div className="mt-1.5 text-base font-extrabold text-sky-ink tabular-nums sm:text-lg">
             <AnimatedNumber
               value={metrics.totalSpentAllTime}
               decimals={false}
               hidden={settings.hideBalance}
             />
           </div>
-          <span className="text-[11px] text-slate-500">All recorded</span>
+          <span className="text-[11px] font-medium text-ink-soft">
+            All recorded
+          </span>
         </GlassCard>
 
-        <GlassCard padding="sm" highlight="violet" className="rounded-2xl">
-          <span className="text-[11px] font-medium text-slate-400">
+        <GlassCard
+          padding="sm"
+          className="rounded-2xl border-2 bg-lavender shadow-brutal-sm"
+        >
+          <span className="text-[11px] font-bold text-ink-soft">
             Net Savings
           </span>
-          <div className="mt-1.5 text-base sm:text-lg font-semibold text-violet-200 tabular-nums">
+          <div className="mt-1.5 text-base font-extrabold text-lavender-ink tabular-nums sm:text-lg">
             <AnimatedNumber
               value={metrics.monthlySaved}
               decimals={false}
               hidden={settings.hideBalance}
             />
           </div>
-          <span className="text-[11px] text-slate-500">This month</span>
+          <span className="text-[11px] font-medium text-ink-soft">
+            This month
+          </span>
         </GlassCard>
 
-        <GlassCard padding="sm" className="rounded-2xl">
-          <span className="text-[11px] font-medium text-slate-400">
+        <GlassCard
+          padding="sm"
+          className="rounded-2xl border-2 bg-butter shadow-brutal-sm"
+        >
+          <span className="text-[11px] font-bold text-ink-soft">
             Savings Rate
           </span>
-          <div className="mt-1.5 text-base sm:text-lg font-semibold text-cyan-200 tabular-nums">
+          <div className="mt-1.5 text-base font-extrabold text-butter-ink tabular-nums sm:text-lg">
             {metrics.monthlySavingsRate}%
           </div>
-          <span className="text-[11px] text-slate-500">Of monthly added</span>
+          <span className="text-[11px] font-medium text-ink-soft">
+            Of monthly added
+          </span>
         </GlassCard>
       </div>
 
       {/* Monthly Flow Visualization */}
       <GlassCard padding="lg">
-        <div className="flex items-center justify-between gap-2 mb-4">
+        <div className="mb-4 flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-semibold tracking-tight text-white">
+            <h2 className="text-base font-extrabold tracking-tight text-ink">
               Monthly Cash Flow
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs font-medium text-ink-soft">
               Money added vs expenses vs net saved
             </p>
           </div>
@@ -356,12 +376,12 @@ export default function SavingsPage() {
             >
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="rgba(255,255,255,0.06)"
+                stroke="rgba(22,21,28,0.1)"
                 vertical={false}
               />
               <XAxis
                 dataKey="period"
-                tick={{ fill: "#94a3b8", fontSize: 12 }}
+                tick={{ fill: "#726e7e", fontSize: 12, fontWeight: 600 }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -369,12 +389,12 @@ export default function SavingsPage() {
                 tickFormatter={(val: number) =>
                   settings.hideBalance ? "••" : formatINRCompact(val)
                 }
-                tick={{ fill: "#64748b", fontSize: 11 }}
+                tick={{ fill: "#726e7e", fontSize: 11, fontWeight: 600 }}
                 axisLine={false}
                 tickLine={false}
               />
               <Tooltip
-                cursor={{ fill: "rgba(255,255,255,0.03)" }}
+                cursor={{ fill: "rgba(22,21,28,0.04)" }}
                 content={
                   <ComparisonTooltip hideBalance={settings.hideBalance} />
                 }
@@ -382,21 +402,27 @@ export default function SavingsPage() {
               <Bar
                 dataKey="added"
                 name="Added"
-                fill="#34d399"
+                fill="#6ee7b7"
+                stroke="#16151c"
+                strokeWidth={1.5}
                 radius={[8, 8, 2, 2]}
                 maxBarSize={34}
               />
               <Bar
                 dataKey="spent"
                 name="Spent"
-                fill="#8b5cf6"
+                fill="#c4b5fd"
+                stroke="#16151c"
+                strokeWidth={1.5}
                 radius={[8, 8, 2, 2]}
                 maxBarSize={34}
               />
               <Bar
                 dataKey="saved"
                 name="Net Saved"
-                fill="#22d3ee"
+                fill="#93c5fd"
+                stroke="#16151c"
+                strokeWidth={1.5}
                 radius={[8, 8, 2, 2]}
                 maxBarSize={34}
               />
@@ -408,10 +434,12 @@ export default function SavingsPage() {
       {/* Your Saving Habits Section */}
       <section aria-labelledby="saving-habits-heading" className="space-y-3">
         <div className="flex items-center gap-2 px-0.5">
-          <Sparkles className="h-4 w-4 text-violet-300" />
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-ink bg-butter shadow-[1.5px_1.5px_0_0_#16151c]">
+            <Sparkles className="h-3.5 w-3.5 text-butter-ink" />
+          </span>
           <h2
             id="saving-habits-heading"
-            className="text-base font-semibold tracking-tight text-white"
+            className="text-base font-extrabold tracking-tight text-ink"
           >
             Your saving habits
           </h2>
@@ -419,7 +447,7 @@ export default function SavingsPage() {
 
         {metrics.insights.length === 0 ? (
           <GlassCard padding="md">
-            <p className="text-sm text-slate-300">
+            <p className="text-sm font-medium text-ink-soft">
               Add transactions this month to unlock personalized saving habits.
             </p>
           </GlassCard>
@@ -443,25 +471,29 @@ export default function SavingsPage() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <GlassCard padding="md" interactive className="rounded-2xl">
+                  <GlassCard
+                    padding="md"
+                    interactive
+                    className="rounded-2xl shadow-brutal-sm"
+                  >
                     <div className="flex items-start gap-3.5">
                       <span
                         className={cn(
-                          "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border",
+                          "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-ink shadow-[1.5px_1.5px_0_0_#16151c]",
                           insight.tone === "positive"
-                            ? "border-emerald-400/25 bg-emerald-500/15 text-emerald-300"
+                            ? "bg-mint text-mint-ink"
                             : insight.tone === "attention"
-                              ? "border-violet-400/25 bg-violet-500/15 text-violet-300"
-                              : "border-cyan-400/25 bg-cyan-500/15 text-cyan-300"
+                              ? "bg-blush text-blush-ink"
+                              : "bg-sky text-sky-ink"
                         )}
                       >
                         <Icon className="h-4 w-4" />
                       </span>
                       <div>
-                        <p className="text-sm font-medium text-white">
+                        <p className="text-sm font-bold text-ink">
                           {insight.title}
                         </p>
-                        <p className="mt-0.5 text-xs text-slate-400">
+                        <p className="mt-0.5 text-xs font-medium text-ink-soft">
                           {insight.detail}
                         </p>
                       </div>

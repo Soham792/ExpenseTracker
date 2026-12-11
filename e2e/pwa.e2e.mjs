@@ -297,8 +297,8 @@ async function main() {
     assert.equal(manifest.orientation, "portrait");
     assert.equal(manifest.start_url, "/");
     assert.equal(manifest.scope, "/");
-    assert.equal(manifest.theme_color, "#05070e");
-    assert.equal(manifest.background_color, "#05070e");
+    assert.equal(manifest.theme_color, "#f4efe6");
+    assert.equal(manifest.background_color, "#f4efe6");
     assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 4);
     assert.ok(
       manifest.icons.some(
@@ -373,7 +373,7 @@ async function main() {
     const themeColor = await page
       .locator('meta[name="theme-color"]')
       .getAttribute("content");
-    assert.equal(themeColor, "#05070e");
+    assert.equal(themeColor, "#f4efe6");
     const viewportMeta = await page
       .locator('meta[name="viewport"]')
       .getAttribute("content");

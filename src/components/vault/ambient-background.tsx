@@ -9,29 +9,28 @@ const BLOB_PALETTE: Record<
   { primary: string; secondary: string; tertiary: string }
 > = {
   violet: {
-    primary: "bg-violet-600/18",
-    secondary: "bg-cyan-500/12",
-    tertiary: "bg-indigo-600/14",
+    primary: "bg-lavender/80",
+    secondary: "bg-sky/60",
+    tertiary: "bg-blush/50",
   },
   cyan: {
-    primary: "bg-cyan-500/16",
-    secondary: "bg-sky-600/14",
-    tertiary: "bg-violet-600/10",
+    primary: "bg-sky/75",
+    secondary: "bg-mint/60",
+    tertiary: "bg-lavender/45",
   },
   emerald: {
-    primary: "bg-emerald-500/15",
-    secondary: "bg-cyan-500/12",
-    tertiary: "bg-teal-600/12",
+    primary: "bg-mint/75",
+    secondary: "bg-butter/55",
+    tertiary: "bg-sky/45",
   },
 };
 
-const PARTICLES = [
-  { top: "14%", left: "18%", size: 2, duration: 16, delay: 0 },
-  { top: "28%", left: "78%", size: 2.5, duration: 20, delay: 2 },
-  { top: "52%", left: "12%", size: 1.5, duration: 18, delay: 4 },
-  { top: "68%", left: "84%", size: 2, duration: 22, delay: 1 },
-  { top: "82%", left: "34%", size: 2, duration: 19, delay: 3 },
-  { top: "22%", left: "54%", size: 1.5, duration: 24, delay: 5 },
+const FLOATING_SHAPES = [
+  { top: "12%", left: "9%", size: 14, rotate: 12, duration: 18, delay: 0 },
+  { top: "24%", left: "85%", size: 10, rotate: -18, duration: 22, delay: 2 },
+  { top: "55%", left: "6%", size: 8, rotate: 8, duration: 20, delay: 4 },
+  { top: "72%", left: "90%", size: 12, rotate: 22, duration: 24, delay: 1 },
+  { top: "86%", left: "22%", size: 9, rotate: -10, duration: 21, delay: 3 },
 ];
 
 export function AmbientBackground() {
@@ -41,81 +40,77 @@ export function AmbientBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#05070e]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
-      {/* Base midnight gradient */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(24,33,64,0.45)_0%,_rgba(7,10,20,0.92)_52%,_#04060c_100%)]" />
-
-      {/* Primary ambient light blob */}
+      {/* Primary ambient pastel blob */}
       <motion.div
         animate={{
-          x: [0, 28, -12, 0],
-          y: [0, -18, 16, 0],
-          scale: [1, 1.06, 0.96, 1],
+          x: [0, 26, -12, 0],
+          y: [0, -16, 14, 0],
+          scale: [1, 1.05, 0.97, 1],
         }}
         transition={{
           duration: 24,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className={`absolute -top-36 -left-24 h-[420px] w-[420px] rounded-full blur-[130px] transition-colors duration-700 ${palette.primary}`}
+        className={`absolute -top-32 -left-24 h-[380px] w-[380px] rounded-full blur-[110px] transition-colors duration-700 ${palette.primary}`}
       />
 
-      {/* Secondary ambient light blob */}
+      {/* Secondary ambient pastel blob */}
       <motion.div
         animate={{
-          x: [0, -24, 18, 0],
-          y: [0, 20, -14, 0],
-          scale: [1, 0.95, 1.05, 1],
+          x: [0, -22, 16, 0],
+          y: [0, 18, -12, 0],
+          scale: [1, 0.96, 1.04, 1],
         }}
         transition={{
           duration: 28,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className={`absolute top-1/4 -right-32 h-[380px] w-[380px] rounded-full blur-[130px] transition-colors duration-700 ${palette.secondary}`}
+        className={`absolute top-1/4 -right-28 h-[340px] w-[340px] rounded-full blur-[110px] transition-colors duration-700 ${palette.secondary}`}
       />
 
-      {/* Bottom ambient wash */}
+      {/* Bottom pastel wash */}
       <motion.div
         animate={{
-          x: [0, 16, -20, 0],
-          y: [0, -14, 10, 0],
+          x: [0, 14, -18, 0],
+          y: [0, -12, 9, 0],
         }}
         transition={{
           duration: 30,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className={`absolute -bottom-44 left-1/3 h-[360px] w-[460px] rounded-full blur-[140px] transition-colors duration-700 ${palette.tertiary}`}
+        className={`absolute -bottom-40 left-1/3 h-[320px] w-[420px] rounded-full blur-[120px] transition-colors duration-700 ${palette.tertiary}`}
       />
 
-      {/* Ultra-subtle floating particles */}
-      {PARTICLES.map((p, idx) => (
+      {/* Subtle floating geometric confetti */}
+      {FLOATING_SHAPES.map((shape, idx) => (
         <motion.span
           key={idx}
           style={{
-            top: p.top,
-            left: p.left,
-            width: p.size,
-            height: p.size,
+            top: shape.top,
+            left: shape.left,
+            width: shape.size,
+            height: shape.size,
+            rotate: shape.rotate,
           }}
           animate={{
-            y: [0, -14, 0],
-            opacity: [0.12, 0.35, 0.12],
+            y: [0, -12, 0],
+            rotate: [shape.rotate, shape.rotate + 12, shape.rotate],
+            opacity: [0.22, 0.45, 0.22],
           }}
           transition={{
-            duration: p.duration,
-            delay: p.delay,
+            duration: shape.duration,
+            delay: shape.delay,
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute rounded-full bg-white/50"
+          className="absolute rounded-[3px] border-[1.5px] border-ink/25 bg-card/40"
         />
       ))}
-
-      {/* Subtle architectural vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_45%,rgba(3,5,10,0.55)_100%)]" />
     </div>
   );
 }

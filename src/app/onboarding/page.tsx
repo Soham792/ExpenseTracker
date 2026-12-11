@@ -62,7 +62,7 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-dvh flex items-center justify-center px-4 py-10">
+    <div className="flex min-h-dvh items-center justify-center px-4 py-10">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -73,26 +73,26 @@ export default function OnboardingPage() {
           <VaultLogo showSubtitle />
         </div>
 
-        <GlassCard padding="lg" highlight="emerald">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/18 text-emerald-300">
+        <GlassCard padding="lg" className="bg-card shadow-brutal-lg">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-mint text-mint-ink shadow-brutal-sm">
               <Wallet className="h-5 w-5" />
             </span>
             <div>
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
+              <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-mint-ink">
                 <Sparkles className="h-3 w-3" />
                 One-time setup
               </span>
-              <h1 className="text-lg font-semibold tracking-tight text-white">
+              <h1 className="text-lg font-extrabold tracking-tight text-ink">
                 Welcome{user?.fullName ? `, ${user.fullName.split(" ")[0]}` : ""}
               </h1>
             </div>
           </div>
 
-          <p className="text-sm font-medium text-slate-200 mb-1">
+          <p className="mb-1 text-sm font-bold text-ink">
             How much money do you currently have saved?
           </p>
-          <p className="text-xs text-slate-400 mb-5">
+          <p className="mb-5 text-xs font-medium leading-relaxed text-ink-soft">
             This sets your starting balance. Future deposits and expenses will
             automatically adjust from here.
           </p>
@@ -101,7 +101,7 @@ export default function OnboardingPage() {
             <div className="space-y-1.5">
               <Label htmlFor="initial-savings">Initial savings amount</Label>
               <div className="relative">
-                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-emerald-300">
+                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-mint-ink">
                   ₹
                 </span>
                 <Input
@@ -116,20 +116,24 @@ export default function OnboardingPage() {
                     setInitialSavings(e.target.value);
                     if (error) setError(null);
                   }}
-                  className="pl-8 h-12 text-base tabular-nums focus-visible:border-emerald-400/50 focus-visible:ring-emerald-500/20"
+                  className="h-12 pl-8 text-base tabular-nums"
                   autoFocus
                   aria-invalid={Boolean(error)}
                 />
               </div>
-              {error ? <p className="text-xs text-rose-300">{error}</p> : null}
+              {error ? (
+                <p className="text-xs font-medium text-blush-ink">{error}</p>
+              ) : null}
             </div>
 
-            <div className="flex items-center justify-between rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3">
+            <div className="flex items-center justify-between rounded-xl border-[1.5px] border-ink/15 bg-cream px-4 py-3">
               <div className="flex items-center gap-2.5">
-                <IndianRupee className="h-4 w-4 text-slate-300" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] border-ink/20 bg-card text-ink-soft">
+                  <IndianRupee className="h-4 w-4" />
+                </span>
                 <div>
-                  <p className="text-xs font-medium text-white">Currency</p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs font-bold text-ink">Currency</p>
+                  <p className="text-[11px] font-medium text-ink-soft">
                     Indian Rupee formatting
                   </p>
                 </div>

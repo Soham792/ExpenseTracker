@@ -11,7 +11,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useVault } from "@/context/vault-context";
 import { CORE_DASHBOARD_CATEGORIES } from "@/lib/categories";
 import { sortTransactionsDesc } from "@/lib/calculations/finance";
-import { cn } from "@/lib/utils";
 import type { ExpenseCategory } from "@/types/vault";
 
 type FilterOption = "All" | ExpenseCategory | "Income";
@@ -48,7 +47,7 @@ export function RecentTransactions() {
   }, [transactions, search, selectedCategory]);
 
   if (!isHydrated) {
-    return <Skeleton className="h-[420px] w-full rounded-3xl" />;
+    return <Skeleton className="h-[420px] w-full rounded-[1.75rem]" />;
   }
 
   return (
@@ -59,21 +58,21 @@ export function RecentTransactions() {
       transition={{ duration: 0.45, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
     >
       <GlassCard padding="lg">
-        <div className="flex items-center justify-between gap-3 mb-4">
+        <div className="mb-4 flex items-center justify-between gap-3">
           <div>
             <h2
               id="recent-transactions-heading"
-              className="text-base font-semibold tracking-tight text-white"
+              className="text-base font-extrabold tracking-tight text-ink"
             >
               Recent Transactions
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs font-medium text-ink-soft">
               Latest activity across your vault
             </p>
           </div>
           <Link
             href="/transactions"
-            className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-violet-200 transition-colors hover:bg-white/[0.09] hover:text-white"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border-[1.5px] border-ink bg-card px-3 py-1.5 text-xs font-bold text-ink shadow-brutal-sm transition-all hover:-translate-y-px hover:bg-lavender hover:shadow-brutal active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
           >
             View all
             <ArrowRight className="h-3.5 w-3.5" />
@@ -81,29 +80,29 @@ export function RecentTransactions() {
         </div>
 
         {/* Search & Category Filter */}
-        <div className="space-y-3 mb-4">
+        <div className="mb-4 space-y-3">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search transactions..."
               aria-label="Search recent transactions"
-              className="pl-10 pr-9 h-10 rounded-2xl text-xs sm:text-sm"
+              className="h-10 rounded-xl pl-10 pr-9 text-xs sm:text-sm"
             />
             {search ? (
               <button
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted transition-colors hover:text-ink cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             ) : null}
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1">
             {FILTER_CHIPS.map((chip) => {
               const active = selectedCategory === chip;
               const label = chip === "Income" ? "Added" : chip;
@@ -111,13 +110,9 @@ export function RecentTransactions() {
                 <button
                   key={chip}
                   type="button"
+                  data-active={active}
                   onClick={() => setSelectedCategory(chip)}
-                  className={cn(
-                    "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
-                    active
-                      ? "border-violet-400/45 bg-violet-500/20 text-white"
-                      : "border-white/[0.07] bg-white/[0.03] text-slate-400 hover:bg-white/[0.07] hover:text-slate-200"
-                  )}
+                  className="nb-chip shrink-0 px-3 py-1 text-xs"
                 >
                   {label}
                 </button>
@@ -128,11 +123,11 @@ export function RecentTransactions() {
 
         {/* Transaction List */}
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/[0.1] bg-white/[0.015] py-10 px-4 text-center">
-            <p className="text-sm font-medium text-slate-200">
+          <div className="rounded-xl border-2 border-dashed border-ink/20 bg-cream px-4 py-10 text-center">
+            <p className="text-sm font-bold text-ink">
               No matching transactions
             </p>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs font-medium text-ink-soft">
               Try clearing your search or selecting a different category.
             </p>
           </div>

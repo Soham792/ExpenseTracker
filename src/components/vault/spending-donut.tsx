@@ -30,21 +30,19 @@ function CustomDonutTooltip({
   const item = payload[0].payload;
 
   return (
-    <div className="rounded-2xl border border-white/15 bg-[#0b1120]/95 px-3.5 py-2.5 backdrop-blur-xl shadow-2xl">
+    <div className="rounded-xl border-2 border-ink bg-card px-3.5 py-2.5 shadow-brutal-sm">
       <div className="flex items-center gap-2">
         <span
-          className="h-2.5 w-2.5 rounded-full"
+          className="h-2.5 w-2.5 rounded-full border border-ink/40"
           style={{ backgroundColor: item.color }}
         />
-        <span className="text-xs font-semibold text-white">
-          {item.category}
-        </span>
+        <span className="text-xs font-bold text-ink">{item.category}</span>
       </div>
       <div className="mt-1 flex items-baseline gap-2">
-        <span className="text-sm font-semibold text-slate-100 tabular-nums">
+        <span className="text-sm font-extrabold text-ink tabular-nums">
           {hideBalance ? "₹••••" : formatINR(item.amount, false)}
         </span>
-        <span className="text-[11px] font-medium text-violet-300 tabular-nums">
+        <span className="text-[11px] font-bold text-lavender-ink tabular-nums">
           {item.percentage}%
         </span>
       </div>
@@ -57,7 +55,7 @@ export function SpendingDonut() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   if (!isHydrated) {
-    return <Skeleton className="h-[370px] w-full rounded-3xl" />;
+    return <Skeleton className="h-[370px] w-full rounded-[1.75rem]" />;
   }
 
   const data = metrics.categoryBreakdown;
@@ -71,33 +69,33 @@ export function SpendingDonut() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
     >
-      <GlassCard padding="lg" highlight="violet">
-        <div className="flex items-center justify-between gap-2 mb-4">
+      <GlassCard padding="lg">
+        <div className="mb-4 flex items-center justify-between gap-2">
           <div>
             <h2
               id="spending-breakdown-heading"
-              className="text-base font-semibold tracking-tight text-white"
+              className="text-base font-extrabold tracking-tight text-ink"
             >
               Spending Breakdown
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs font-medium text-ink-soft">
               Tap or hover a slice to inspect
             </p>
           </div>
-          <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-300">
+          <span className="shrink-0 rounded-full border-[1.5px] border-ink/20 bg-cream px-2.5 py-1 text-[10px] font-bold text-ink-soft">
             This month
           </span>
         </div>
 
         {data.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
-            <div className="h-12 w-12 rounded-2xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-slate-400 mb-3">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border-2 border-ink bg-lavender text-sm font-extrabold text-ink shadow-brutal-sm">
               ₹0
             </div>
-            <p className="text-sm font-medium text-slate-200">
+            <p className="text-sm font-bold text-ink">
               No expenses recorded this month
             </p>
-            <p className="mt-1 text-xs text-slate-400 max-w-xs">
+            <p className="mt-1 max-w-xs text-xs font-medium text-ink-soft">
               Add an expense to see how your spending is distributed across
               categories.
             </p>
@@ -117,7 +115,7 @@ export function SpendingDonut() {
                     innerRadius={64}
                     outerRadius={88}
                     paddingAngle={3}
-                    stroke="rgba(7,10,20,0.65)"
+                    stroke="#fffdf9"
                     strokeWidth={2}
                     animationBegin={100}
                     animationDuration={750}
@@ -134,7 +132,7 @@ export function SpendingDonut() {
                         <Cell
                           key={entry.category}
                           fill={entry.color}
-                          opacity={isDimmed ? 0.38 : 1}
+                          opacity={isDimmed ? 0.35 : 1}
                           style={{
                             cursor: "pointer",
                             transition: "opacity 180ms ease",
@@ -153,11 +151,11 @@ export function SpendingDonut() {
               </ResponsiveContainer>
 
               {/* Center Callout */}
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
                   {activeItem ? activeItem.category : "Total Spent"}
                 </span>
-                <span className="mt-0.5 text-lg font-semibold tracking-tight text-white tabular-nums">
+                <span className="mt-0.5 text-lg font-extrabold tracking-tight text-ink tabular-nums">
                   {settings.hideBalance
                     ? "₹••••"
                     : formatINR(
@@ -166,11 +164,11 @@ export function SpendingDonut() {
                       )}
                 </span>
                 {activeItem ? (
-                  <span className="mt-0.5 text-[11px] font-medium text-violet-300 tabular-nums">
+                  <span className="mt-0.5 text-[11px] font-bold text-lavender-ink tabular-nums">
                     {activeItem.percentage}% of spend
                   </span>
                 ) : (
-                  <span className="mt-0.5 text-[11px] text-slate-500">
+                  <span className="mt-0.5 text-[11px] font-medium text-ink-muted">
                     {data.length} categories
                   </span>
                 )}
@@ -178,7 +176,7 @@ export function SpendingDonut() {
             </div>
 
             {/* Clean Legend Beneath Chart */}
-            <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {data.map((item, idx) => {
                 const isActive = activeIndex === idx;
                 return (
@@ -190,26 +188,26 @@ export function SpendingDonut() {
                     onClick={() =>
                       setActiveIndex((prev) => (prev === idx ? null : idx))
                     }
-                    className={`flex items-center justify-between gap-2 rounded-2xl border px-3 py-2 text-left transition-all cursor-pointer ${
+                    className={`flex items-center justify-between gap-2 rounded-xl border-[1.5px] px-2.5 py-2 text-left transition-all cursor-pointer ${
                       isActive
-                        ? "border-white/20 bg-white/[0.08]"
-                        : "border-white/[0.06] bg-white/[0.025] hover:bg-white/[0.05]"
+                        ? "border-ink bg-lavender shadow-brutal-sm"
+                        : "border-ink/15 bg-cream hover:border-ink/40 hover:bg-card"
                     }`}
                   >
-                    <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex min-w-0 items-center gap-2">
                       <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        className="h-2.5 w-2.5 shrink-0 rounded-full border border-ink/40"
                         style={{ backgroundColor: item.color }}
                       />
-                      <span className="truncate text-xs font-medium text-slate-200">
+                      <span className="truncate text-xs font-bold text-ink">
                         {item.category}
                       </span>
                     </div>
                     <div className="shrink-0 text-right">
-                      <span className="block text-[11px] font-semibold text-white tabular-nums">
+                      <span className="block text-[11px] font-extrabold text-ink tabular-nums">
                         {item.percentage}%
                       </span>
-                      <span className="block text-[10px] text-slate-400 tabular-nums">
+                      <span className="block text-[10px] font-medium text-ink-muted tabular-nums">
                         {settings.hideBalance
                           ? "•••"
                           : formatINR(item.amount, false)}

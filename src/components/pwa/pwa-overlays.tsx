@@ -21,11 +21,11 @@ export function OfflineIndicator() {
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           role="status"
           aria-live="polite"
-          className="pointer-events-none fixed left-1/2 top-[calc(env(safe-area-inset-top,0px)+0.75rem)] z-[70] flex -translate-x-1/2 items-center gap-2 rounded-full border border-amber-300/25 bg-[#151007]/92 px-3.5 py-2 text-[11px] font-medium text-amber-100 shadow-[0_14px_36px_-14px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-2xl"
+          className="pointer-events-none fixed left-1/2 top-[calc(env(safe-area-inset-top,0px)+0.75rem)] z-[70] flex -translate-x-1/2 items-center gap-2 rounded-full border-2 border-ink bg-butter px-3.5 py-2 text-[11px] font-bold text-ink shadow-brutal-sm"
         >
-          <WifiOff className="h-3.5 w-3.5 text-amber-300" />
+          <WifiOff className="h-3.5 w-3.5" />
           <span>Offline</span>
-          <span className="hidden text-amber-200/55 sm:inline">
+          <span className="hidden text-ink-soft sm:inline">
             Encrypted data stays on this device
           </span>
         </motion.div>
@@ -62,18 +62,18 @@ export function PwaOverlays() {
 
       {showIOSInstall ? (
         <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+5.5rem)] z-[44] flex justify-center px-3 sm:px-4">
-          <div className="pointer-events-auto w-full max-w-md rounded-3xl border border-cyan-400/20 bg-[#081018]/94 p-4 shadow-[0_22px_60px_-18px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
+          <div className="pointer-events-auto w-full max-w-md rounded-[1.5rem] border-2 border-ink bg-card p-4 shadow-brutal">
             <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-500/15 text-cyan-200">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-ink bg-sky text-sky-ink shadow-[1.5px_1.5px_0_0_#16151c]">
                 <Smartphone className="h-4 w-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-white">Keep VAULT close</p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-slate-400">
+                <p className="text-sm font-extrabold text-ink">Keep VAULT close</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-relaxed text-ink-soft">
                   Add this app to your Home Screen for a standalone launch and offline access.
                 </p>
               </div>
-              <button type="button" onClick={dismissInstallBanner} aria-label="Dismiss install prompt" className="-mr-1 -mt-1 rounded-lg p-1 text-slate-500 hover:text-white">
+              <button type="button" onClick={dismissInstallBanner} aria-label="Dismiss install prompt" className="-mr-1 -mt-1 rounded-lg p-1 text-ink-muted transition-colors hover:text-ink cursor-pointer">
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -98,13 +98,13 @@ export function PwaOverlays() {
             { icon: Smartphone, title: "Confirm Add", detail: "VAULT will appear with its branded icon on your Home Screen." },
             { icon: Download, title: "Open VAULT from Home Screen", detail: "Launch the new icon to use VAULT in standalone mode." },
           ].map(({ icon: Icon, title, detail }, index) => (
-            <li key={title} className="flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-200">
+            <li key={title} className="flex items-start gap-3 rounded-xl border-[1.5px] border-ink/15 bg-cream px-3.5 py-3">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-ink bg-lavender text-lavender-ink shadow-[1.5px_1.5px_0_0_#16151c]">
                 <Icon className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">{index + 1}. {title}</p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-slate-400">{detail}</p>
+                <p className="text-sm font-bold text-ink">{index + 1}. {title}</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-relaxed text-ink-soft">{detail}</p>
               </div>
             </li>
           ))}
@@ -124,19 +124,19 @@ export function PwaOverlays() {
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               role="status"
               aria-label="VAULT update available"
-              className="pointer-events-auto w-full max-w-md rounded-3xl border border-violet-400/25 bg-[#0a0d1a]/94 p-4 shadow-[0_22px_60px_-18px_rgba(0,0,0,0.95),inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-2xl lg:max-w-sm"
+              className="pointer-events-auto w-full max-w-md rounded-[1.5rem] border-2 border-ink bg-card p-4 shadow-brutal lg:max-w-sm"
             >
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-violet-400/25 bg-violet-500/15 text-violet-200">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-ink bg-lavender text-lavender-ink shadow-[1.5px_1.5px_0_0_#16151c]">
                   <RefreshCw
                     className={`h-4 w-4 ${isApplyingUpdate ? "animate-spin" : ""}`}
                   />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-white">
+                  <p className="text-sm font-extrabold text-ink">
                     New VAULT version ready
                   </p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-slate-400">
+                  <p className="mt-0.5 text-[11px] font-medium leading-relaxed text-ink-soft">
                     Refresh when convenient. Your encrypted records stay untouched.
                   </p>
                 </div>
@@ -144,7 +144,7 @@ export function PwaOverlays() {
                   type="button"
                   onClick={dismissUpdate}
                   aria-label="Dismiss update notification"
-                  className="-mr-1 -mt-1 rounded-lg p-1 text-slate-500 transition-colors hover:text-white cursor-pointer"
+                  className="-mr-1 -mt-1 rounded-lg p-1 text-ink-muted transition-colors hover:text-ink cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -172,15 +172,15 @@ export function PwaOverlays() {
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               role="region"
               aria-label="Install VAULT"
-              className="pointer-events-auto w-full max-w-md rounded-3xl border border-cyan-400/20 bg-[#081018]/94 p-4 shadow-[0_22px_60px_-18px_rgba(0,0,0,0.95),inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-2xl lg:max-w-sm"
+              className="pointer-events-auto w-full max-w-md rounded-[1.5rem] border-2 border-ink bg-card p-4 shadow-brutal lg:max-w-sm"
             >
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-500/15 text-cyan-200">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-ink bg-mint text-mint-ink shadow-[1.5px_1.5px_0_0_#16151c]">
                   <Download className="h-4 w-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-white">Install VAULT</p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-slate-400">
+                  <p className="text-sm font-extrabold text-ink">Install VAULT</p>
+                  <p className="mt-0.5 text-[11px] font-medium leading-relaxed text-ink-soft">
                     Launch faster and keep your encrypted vault available offline.
                   </p>
                 </div>
@@ -188,7 +188,7 @@ export function PwaOverlays() {
                   type="button"
                   onClick={dismissInstallBanner}
                   aria-label="Dismiss install prompt"
-                  className="-mr-1 -mt-1 rounded-lg p-1 text-slate-500 transition-colors hover:text-white cursor-pointer"
+                  className="-mr-1 -mt-1 rounded-lg p-1 text-ink-muted transition-colors hover:text-ink cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -207,14 +207,14 @@ export function PwaOverlays() {
                   type="button"
                   size="sm"
                   variant="ghost"
-                  className="shrink-0 text-slate-400"
+                  className="shrink-0"
                   onClick={dismissInstallBanner}
                 >
                   Not now
                 </Button>
               </div>
-              <p className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-500">
-                <ShieldCheck className="h-3 w-3 text-emerald-300/80" />
+              <p className="mt-3 flex items-center gap-1.5 text-[10px] font-medium text-ink-muted">
+                <ShieldCheck className="h-3 w-3 text-mint-ink" />
                 Installation never changes your local encryption.
               </p>
             </motion.div>

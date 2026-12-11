@@ -61,7 +61,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070e",
+  themeColor: "#f4efe6",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -71,9 +71,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#05070e] text-slate-100">
+      <body className="min-h-full flex flex-col bg-paper text-ink">
         <VaultProvider>
           <PwaProvider>
             <AuthGuard>{children}</AuthGuard>

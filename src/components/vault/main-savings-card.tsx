@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
 import { AnimatedNumber } from "@/components/vault/animated-number";
 import { useVault } from "@/context/vault-context";
 import { formatINR } from "@/lib/utils";
@@ -18,7 +18,7 @@ export function MainSavingsCard() {
 
   if (!isHydrated) {
     return (
-      <Skeleton className="h-[208px] w-full rounded-3xl border border-white/[0.08] bg-white/[0.04]" />
+      <Skeleton className="h-[232px] w-full rounded-[1.75rem] border-2 border-ink/20" />
     );
   }
 
@@ -27,96 +27,79 @@ export function MainSavingsCard() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="relative rounded-3xl p-[1px]"
+      className="relative overflow-hidden rounded-[1.75rem] border-2 border-ink bg-lavender p-5 shadow-brutal-lg sm:p-7"
     >
-      {/* Subtle animated gradient halo border */}
-      <motion.div
+      {/* Playful pastel decoration */}
+      <div
         aria-hidden="true"
-        animate={{
-          opacity: [0.45, 0.72, 0.45],
-        }}
-        transition={{
-          duration: 6,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-violet-400/35 via-white/10 to-cyan-400/30"
+        className="pointer-events-none absolute -right-12 -top-14 h-40 w-40 rounded-full border-2 border-ink/10 bg-mint/70"
       />
-
-      {/* Inner glass surface */}
-      <div className="relative overflow-hidden rounded-[23px] bg-[#0b1120]/85 backdrop-blur-2xl p-5 sm:p-7 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.14)]">
-        {/* Soft internal radial light */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-violet-500/18 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-16 h-52 w-52 rounded-full bg-cyan-500/12 blur-3xl"
-        />
-
-        <div className="relative z-10 flex items-start justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300/90">
-                TOTAL SAVINGS
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
-                <ShieldCheck className="h-3 w-3" />
-                Active
-              </span>
-            </div>
-            <p className="text-xs text-slate-400">Available balance</p>
-          </div>
-
-          <button
-            type="button"
-            onClick={toggleHideBalance}
-            aria-label={
-              settings.hideBalance ? "Show balance" : "Hide balance"
-            }
-            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/[0.1] bg-white/[0.05] text-slate-300 transition-all hover:bg-white/[0.1] hover:text-white active:scale-95 cursor-pointer"
-          >
-            {settings.hideBalance ? (
-              <EyeOff className="h-[18px] w-[18px]" />
-            ) : (
-              <Eye className="h-[18px] w-[18px]" />
-            )}
-          </button>
-        </div>
-
-        {/* Hero Balance Figure */}
-        <div className="relative z-10 mt-4 mb-6">
-          <div className="text-[2.15rem] sm:text-[2.75rem] font-semibold tracking-tight text-white tabular-nums leading-none">
-            <AnimatedNumber
-              value={metrics.totalSavings}
-              decimals
-              hidden={settings.hideBalance}
-            />
-          </div>
-        </div>
-
-        {/* Subtle Savings Goal Progress */}
-        <div className="relative z-10 space-y-2">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-400">
-              Vault goal{" "}
-              <span className="text-slate-300 font-medium tabular-nums">
-                {settings.hideBalance ? "₹••••" : formatINR(goal, false)}
-              </span>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-16 right-16 h-28 w-28 rotate-12 rounded-[1.5rem] border-2 border-ink/10 bg-blush/60"
+      />
+      <div className="relative z-10 flex items-start justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-ink-soft">
+              TOTAL SAVINGS
             </span>
-            <span className="font-medium text-violet-200 tabular-nums">
-              {progressPct}% reached
+            <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-ink/30 bg-card px-2 py-0.5 text-[10px] font-bold text-mint-ink">
+              <ShieldCheck className="h-3 w-3" />
+              Active
             </span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: `${progressPct}%` }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full rounded-full bg-gradient-to-r from-violet-400 via-cyan-300 to-emerald-300 shadow-[0_0_12px_rgba(139,92,246,0.5)]"
-            />
-          </div>
+          <p className="flex items-center gap-1.5 text-xs font-medium text-ink-soft">
+            <Lock className="h-3 w-3" />
+            Available balance
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={toggleHideBalance}
+          aria-label={settings.hideBalance ? "Show balance" : "Hide balance"}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-card text-ink shadow-brutal-sm transition-all hover:-translate-y-px hover:shadow-brutal active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
+        >
+          {settings.hideBalance ? (
+            <EyeOff className="h-[18px] w-[18px]" />
+          ) : (
+            <Eye className="h-[18px] w-[18px]" />
+          )}
+        </button>
+      </div>
+
+      {/* Hero Balance Figure */}
+      <div className="relative z-10 my-6">
+        <div className="text-[2.2rem] font-extrabold leading-none tracking-tight text-ink tabular-nums sm:text-[2.9rem]">
+          <AnimatedNumber
+            value={metrics.totalSavings}
+            decimals
+            hidden={settings.hideBalance}
+          />
+        </div>
+      </div>
+
+      {/* Savings Goal Progress */}
+      <div className="relative z-10 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-ink-soft">
+          <span>
+            Vault goal{" "}
+            <span className="font-bold text-ink tabular-nums">
+              {settings.hideBalance ? "₹••••" : formatINR(goal, false)}
+            </span>
+          </span>
+          <span className="rounded-full border-[1.5px] border-ink/25 bg-card px-2 py-0.5 text-[10px] font-extrabold text-ink tabular-nums">
+            {progressPct}% reached
+          </span>
+        </div>
+        <div className="h-3 w-full overflow-hidden rounded-full border-2 border-ink bg-card">
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: `${progressPct}%` }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="h-full rounded-full bg-gradient-to-r from-mint-strong via-mint to-sky"
+          />
         </div>
       </div>
     </motion.div>

@@ -21,11 +21,11 @@ const paddingMap = {
 const highlightMap = {
   none: "",
   violet:
-    "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-br before:from-violet-500/[0.08] before:via-transparent before:to-cyan-500/[0.04]",
+    "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-br before:from-lavender/80 before:via-transparent before:to-sky/40",
   cyan:
-    "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-br before:from-cyan-500/[0.08] before:via-transparent before:to-violet-500/[0.04]",
+    "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-br before:from-sky/80 before:via-transparent before:to-mint/40",
   emerald:
-    "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-br before:from-emerald-500/[0.08] before:via-transparent before:to-cyan-500/[0.04]",
+    "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-br before:from-mint/80 before:via-transparent before:to-butter/40",
 };
 
 export function GlassCard({
@@ -39,12 +39,11 @@ export function GlassCard({
   return (
     <motion.div
       whileHover={interactive ? { y: -2 } : undefined}
-      transition={{ duration: 0.2, ease: "easeOut" }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       className={cn(
-        "relative overflow-hidden rounded-3xl border border-white/[0.085] bg-white/[0.035] backdrop-blur-xl",
-        "shadow-[0_12px_40px_-14px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.08)]",
-        interactive &&
-          "transition-colors duration-200 hover:border-white/[0.14] hover:bg-white/[0.05]",
+        "nb-card overflow-hidden",
+        "shadow-brutal",
+        interactive && "nb-card-hover",
         highlightMap[highlight],
         paddingMap[padding],
         className

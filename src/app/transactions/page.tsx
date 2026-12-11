@@ -138,10 +138,10 @@ export default function TransactionsPage() {
       {/* Header */}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-white">
+          <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-[1.9rem]">
             Transactions
           </h1>
-          <p className="mt-0.5 text-sm text-slate-400">
+          <p className="mt-0.5 text-sm font-medium text-ink-soft">
             Complete history with running vault balance
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function TransactionsPage() {
           <button
             type="button"
             onClick={() => setMoneyModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/25 bg-emerald-500/12 px-3 py-2 text-xs font-medium text-emerald-200 transition-colors hover:bg-emerald-500/20 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-mint px-3 py-2 text-xs font-bold text-mint-ink shadow-brutal-sm transition-all hover:-translate-y-px hover:shadow-brutal active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             Money
@@ -158,7 +158,7 @@ export default function TransactionsPage() {
           <button
             type="button"
             onClick={() => setExpenseModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-violet-400/30 bg-violet-500/18 px-3 py-2 text-xs font-medium text-violet-100 transition-colors hover:bg-violet-500/28 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-peach px-3 py-2 text-xs font-bold text-peach-ink shadow-brutal-sm transition-all hover:-translate-y-px hover:shadow-brutal active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
           >
             <Minus className="h-3.5 w-3.5" />
             Expense
@@ -169,20 +169,20 @@ export default function TransactionsPage() {
       {/* Filters Card */}
       <GlassCard padding="md" className="space-y-3.5">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by merchant, note, source, or category..."
             aria-label="Search all transactions"
-            className="pl-10 pr-9 rounded-2xl"
+            className="rounded-xl pl-10 pr-9"
           />
           {search ? (
             <button
               type="button"
               onClick={() => setSearch("")}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted transition-colors hover:text-ink cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -191,7 +191,7 @@ export default function TransactionsPage() {
 
         {/* Type Filter Segmented Pills */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex rounded-2xl border border-white/[0.08] bg-white/[0.03] p-1">
+          <div className="inline-flex rounded-xl border-[1.5px] border-ink/15 bg-cream p-1">
             {(
               [
                 { id: "all", label: "All" },
@@ -209,10 +209,10 @@ export default function TransactionsPage() {
                     if (tab.id === "income") setCategoryFilter("All");
                   }}
                   className={cn(
-                    "rounded-xl px-3 py-1.5 text-xs font-medium transition-all cursor-pointer",
+                    "rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer",
                     active
-                      ? "bg-white/[0.12] text-white shadow-sm"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "border-2 border-ink bg-lavender text-ink shadow-brutal-sm"
+                      : "border-2 border-transparent text-ink-soft hover:text-ink"
                   )}
                 >
                   {tab.label}
@@ -221,12 +221,12 @@ export default function TransactionsPage() {
             })}
           </div>
 
-          <div className="text-xs text-slate-400 tabular-nums">
+          <div className="text-xs font-medium text-ink-soft tabular-nums">
             {filtered.length} {filtered.length === 1 ? "entry" : "entries"}
             {!settings.hideBalance && filtered.length > 0 ? (
-              <span className="ml-2 text-slate-500">
+              <span className="ml-2 text-ink-muted">
                 • Net{" "}
-                <span className="text-slate-200 font-medium">
+                <span className="font-bold text-ink">
                   {formatINR(
                     (filteredTotals.addedPaise - filteredTotals.spentPaise) /
                       100,
@@ -240,20 +240,16 @@ export default function TransactionsPage() {
 
         {/* Category Filter Strip (for All or Expenses) */}
         {typeFilter !== "income" ? (
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
             {(["All", ...ALL_EXPENSE_CATEGORIES] as const).map((cat) => {
               const active = categoryFilter === cat;
               return (
                 <button
                   key={cat}
                   type="button"
+                  data-active={active}
                   onClick={() => setCategoryFilter(cat)}
-                  className={cn(
-                    "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
-                    active
-                      ? "border-violet-400/45 bg-violet-500/20 text-white"
-                      : "border-white/[0.07] bg-white/[0.03] text-slate-400 hover:bg-white/[0.07] hover:text-slate-200"
-                  )}
+                  className="nb-chip shrink-0 px-3 py-1 text-xs"
                 >
                   {cat}
                 </button>
@@ -263,11 +259,11 @@ export default function TransactionsPage() {
         ) : null}
 
         {/* Optional date range */}
-        <div className="flex flex-wrap items-end gap-2 border-t border-white/[0.06] pt-3">
+        <div className="flex flex-wrap items-end gap-2 border-t-[1.5px] border-ink/10 pt-3">
           <div className="min-w-[130px] flex-1 space-y-1">
             <Label
               htmlFor="transaction-date-from"
-              className="text-[11px] text-slate-400"
+              className="text-[11px] text-ink-soft"
             >
               From date
             </Label>
@@ -281,14 +277,14 @@ export default function TransactionsPage() {
                 setDateFrom(value);
                 if (value && dateTo && value > dateTo) setDateTo("");
               }}
-              className="h-9 text-xs [color-scheme:dark]"
+              className="h-9 rounded-lg text-xs"
             />
           </div>
 
           <div className="min-w-[130px] flex-1 space-y-1">
             <Label
               htmlFor="transaction-date-to"
-              className="text-[11px] text-slate-400"
+              className="text-[11px] text-ink-soft"
             >
               To date
             </Label>
@@ -302,7 +298,7 @@ export default function TransactionsPage() {
                 setDateTo(value);
                 if (value && dateFrom && value < dateFrom) setDateFrom("");
               }}
-              className="h-9 text-xs [color-scheme:dark]"
+              className="h-9 rounded-lg text-xs"
             />
           </div>
 
@@ -313,7 +309,7 @@ export default function TransactionsPage() {
                 setDateFrom("");
                 setDateTo("");
               }}
-              className="h-9 shrink-0 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 text-xs font-medium text-slate-300 transition-colors hover:bg-white/[0.08] hover:text-white cursor-pointer"
+              className="h-9 shrink-0 rounded-lg border-2 border-ink bg-card px-3 text-xs font-bold text-ink shadow-brutal-sm transition-all hover:bg-cream active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
             >
               Clear dates
             </button>
@@ -324,19 +320,19 @@ export default function TransactionsPage() {
       {/* Grouped Transaction List */}
       {!isHydrated ? (
         <div className="space-y-3">
-          <Skeleton className="h-24 rounded-3xl" />
-          <Skeleton className="h-24 rounded-3xl" />
-          <Skeleton className="h-24 rounded-3xl" />
+          <Skeleton className="h-24 rounded-2xl" />
+          <Skeleton className="h-24 rounded-2xl" />
+          <Skeleton className="h-24 rounded-2xl" />
         </div>
       ) : grouped.length === 0 ? (
         <GlassCard padding="lg" className="py-12 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-slate-400">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl border-2 border-ink bg-sky text-ink shadow-brutal-sm">
             <ArrowLeftRight className="h-5 w-5" />
           </div>
-          <p className="text-sm font-medium text-white">
+          <p className="text-sm font-bold text-ink">
             No transactions match these filters
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs font-medium text-ink-soft">
             Adjust your search or filter pills to view other activity.
           </p>
           <button
@@ -348,7 +344,7 @@ export default function TransactionsPage() {
               setDateFrom("");
               setDateTo("");
             }}
-            className="mt-4 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-white/[0.1] cursor-pointer"
+            className="mt-4 rounded-xl border-2 border-ink bg-card px-4 py-2 text-xs font-bold text-ink shadow-brutal-sm transition-all hover:bg-lavender active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
           >
             Reset filters
           </button>
@@ -358,10 +354,10 @@ export default function TransactionsPage() {
           {grouped.map((group) => (
             <section key={group.label} className="space-y-2.5">
               <div className="flex items-center justify-between px-1">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+                <h2 className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">
                   {group.label}
                 </h2>
-                <span className="text-[11px] text-slate-500">
+                <span className="rounded-full border-[1.5px] border-ink/15 bg-card px-2 py-0.5 text-[10px] font-bold text-ink-muted">
                   {group.items.length}{" "}
                   {group.items.length === 1 ? "item" : "items"}
                 </span>
@@ -395,23 +391,23 @@ export default function TransactionsPage() {
       >
         {pendingDelete ? (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5">
+            <div className="rounded-xl border-[1.5px] border-ink/20 bg-cream px-4 py-3.5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-sm font-medium text-white">
+                  <p className="text-sm font-bold text-ink">
                     {pendingDelete.title}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-400">
+                  <p className="mt-0.5 text-xs font-medium text-ink-soft">
                     {pendingDelete.category} •{" "}
                     {formatFullDate(pendingDelete.date)}
                   </p>
                 </div>
                 <p
                   className={cn(
-                    "shrink-0 text-sm font-semibold tabular-nums",
+                    "shrink-0 text-sm font-extrabold tabular-nums",
                     pendingDelete.type === "income"
-                      ? "text-emerald-300"
-                      : "text-slate-100"
+                      ? "text-mint-ink"
+                      : "text-ink"
                   )}
                 >
                   {pendingDelete.type === "income" ? "+" : "−"}
@@ -420,8 +416,8 @@ export default function TransactionsPage() {
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5 rounded-2xl border border-rose-400/25 bg-rose-500/[0.08] p-3.5 text-xs leading-relaxed text-rose-100/90">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+            <div className="flex items-start gap-2.5 rounded-xl border-2 border-ink bg-blush p-3.5 text-xs font-medium leading-relaxed text-blush-ink">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 This removes the encrypted transaction from this device and
                 cannot be undone.

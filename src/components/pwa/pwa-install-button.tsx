@@ -78,8 +78,8 @@ export function PwaInstallButton() {
           description="Add VAULT to your Home Screen for a standalone, offline-ready app."
         >
           <div className="space-y-3">
-            <div className="flex items-start gap-2.5 rounded-2xl border border-cyan-400/20 bg-cyan-500/[0.07] p-3 text-[11px] leading-relaxed text-cyan-100/90">
-              <Share className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-300" />
+            <div className="flex items-start gap-2.5 rounded-xl border-[1.5px] border-ink/20 bg-sky/60 p-3 text-[11px] font-medium leading-relaxed text-sky-ink">
+              <Share className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>
                 On iOS, use Safari to add VAULT to your Home Screen. Other
                 browsers may not offer this option.
@@ -90,14 +90,14 @@ export function PwaInstallButton() {
               {IOS_STEPS.map((step, index) => (
                 <li
                   key={step.title}
-                  className="flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-3"
+                  className="flex items-start gap-3 rounded-xl border-[1.5px] border-ink/15 bg-cream px-3.5 py-3"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-violet-400/25 bg-violet-500/15 text-[11px] font-semibold text-violet-200">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink bg-lavender text-[11px] font-extrabold text-lavender-ink">
                     {index + 1}
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-white">{step.title}</p>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-slate-400">
+                    <p className="text-sm font-bold text-ink">{step.title}</p>
+                    <p className="mt-0.5 text-[11px] font-medium leading-relaxed text-ink-soft">
                       {step.detail}
                     </p>
                   </div>

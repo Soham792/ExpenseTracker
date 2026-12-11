@@ -13,7 +13,7 @@ export function Toaster() {
     <div
       aria-live="polite"
       aria-label="Notifications"
-      className="pointer-events-none fixed top-4 right-4 left-4 sm:left-auto sm:w-88 z-[100] flex flex-col gap-2"
+      className="pointer-events-none fixed top-[calc(env(safe-area-inset-top,0px)+0.75rem)] right-3 left-3 sm:left-auto sm:right-4 sm:w-88 z-[100] flex flex-col gap-2.5"
     >
       <AnimatePresence mode="popLayout">
         {toasts.map((item) => {
@@ -33,29 +33,26 @@ export function Toaster() {
               exit={{ opacity: 0, y: -8, scale: 0.96 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
-                "pointer-events-auto flex items-start gap-3 rounded-2xl border p-3.5 backdrop-blur-2xl shadow-2xl",
-                item.variant === "success" &&
-                  "border-emerald-400/25 bg-[#091518]/92 text-emerald-50",
-                item.variant === "error" &&
-                  "border-rose-400/30 bg-[#180b12]/92 text-rose-50",
-                item.variant === "info" &&
-                  "border-violet-400/25 bg-[#0b1120]/92 text-slate-100"
+                "pointer-events-auto flex items-start gap-3 rounded-2xl border-2 border-ink p-3.5 shadow-brutal-sm",
+                item.variant === "success" && "bg-mint",
+                item.variant === "error" && "bg-blush",
+                item.variant === "info" && "bg-lavender"
               )}
             >
               <Icon
                 className={cn(
                   "mt-0.5 h-4 w-4 shrink-0",
-                  item.variant === "success" && "text-emerald-300",
-                  item.variant === "error" && "text-rose-300",
-                  item.variant === "info" && "text-violet-300"
+                  item.variant === "success" && "text-mint-ink",
+                  item.variant === "error" && "text-blush-ink",
+                  item.variant === "info" && "text-lavender-ink"
                 )}
               />
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold tracking-tight">
+                <p className="text-xs font-bold tracking-tight text-ink">
                   {item.title}
                 </p>
                 {item.description ? (
-                  <p className="mt-0.5 text-[11px] text-slate-300/85">
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-ink-soft">
                     {item.description}
                   </p>
                 ) : null}
@@ -64,7 +61,7 @@ export function Toaster() {
                 type="button"
                 onClick={() => dismissToast(item.id)}
                 aria-label="Dismiss notification"
-                className="text-slate-400 hover:text-white cursor-pointer"
+                className="text-ink/50 transition-colors hover:text-ink cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

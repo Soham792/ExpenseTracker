@@ -14,9 +14,9 @@ export function MonthlyOverview() {
   if (!isHydrated) {
     return (
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
-        <Skeleton className="h-24 rounded-3xl" />
-        <Skeleton className="h-24 rounded-3xl" />
-        <Skeleton className="h-24 rounded-3xl" />
+        <Skeleton className="h-24 rounded-2xl" />
+        <Skeleton className="h-24 rounded-2xl" />
+        <Skeleton className="h-24 rounded-2xl" />
       </div>
     );
   }
@@ -27,9 +27,9 @@ export function MonthlyOverview() {
       sublabel: "This month",
       value: metrics.monthlyAdded,
       icon: ArrowDownLeft,
-      iconClass: "text-emerald-300 bg-emerald-500/15 border-emerald-400/25",
-      highlight: "emerald" as const,
-      valueClass: "text-emerald-200",
+      cardClass: "bg-mint",
+      iconClass: "text-mint-ink bg-card",
+      valueClass: "text-mint-ink",
       prefix: "+",
     },
     {
@@ -37,9 +37,9 @@ export function MonthlyOverview() {
       sublabel: "This month",
       value: metrics.monthlyExpenses,
       icon: ArrowUpRight,
-      iconClass: "text-cyan-300 bg-cyan-500/15 border-cyan-400/25",
-      highlight: "cyan" as const,
-      valueClass: "text-white",
+      cardClass: "bg-sky",
+      iconClass: "text-sky-ink bg-card",
+      valueClass: "text-sky-ink",
       prefix: "",
     },
     {
@@ -47,10 +47,10 @@ export function MonthlyOverview() {
       sublabel: `${metrics.monthlySavingsRate}% rate`,
       value: metrics.monthlySaved,
       icon: Sparkles,
-      iconClass: "text-violet-300 bg-violet-500/15 border-violet-400/25",
-      highlight: "violet" as const,
+      cardClass: "bg-butter",
+      iconClass: "text-butter-ink bg-card",
       valueClass:
-        metrics.monthlySaved >= 0 ? "text-violet-100" : "text-rose-200",
+        metrics.monthlySaved >= 0 ? "text-butter-ink" : "text-blush-ink",
       prefix: "",
     },
   ];
@@ -58,13 +58,10 @@ export function MonthlyOverview() {
   return (
     <section aria-labelledby="monthly-overview-heading" className="space-y-3">
       <div className="flex items-center justify-between px-0.5">
-        <h2
-          id="monthly-overview-heading"
-          className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400"
-        >
+        <h2 id="monthly-overview-heading" className="nb-label">
           Monthly Overview
         </h2>
-        <span className="text-[11px] text-slate-500">
+        <span className="rounded-full border-[1.5px] border-ink/20 bg-card px-2.5 py-0.5 text-[10px] font-bold text-ink-soft">
           {formatMonthLabel(referenceDate)}
         </span>
       </div>
@@ -85,23 +82,22 @@ export function MonthlyOverview() {
             >
               <GlassCard
                 interactive
-                highlight={card.highlight}
                 padding="sm"
-                className="h-full rounded-2xl sm:rounded-3xl"
+                className={`h-full rounded-2xl shadow-brutal-sm ${card.cardClass}`}
               >
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="text-[11px] sm:text-xs font-medium text-slate-300 truncate">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="whitespace-nowrap text-[10px] font-bold text-ink-soft sm:text-xs">
                     {card.label}
                   </span>
                   <span
-                    className={`flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg border ${card.iconClass}`}
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-ink shadow-[1.5px_1.5px_0_0_#16151c] sm:h-7 sm:w-7 ${card.iconClass}`}
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </span>
                 </div>
 
                 <div
-                  className={`mt-2.5 text-sm sm:text-lg font-semibold tracking-tight tabular-nums truncate ${card.valueClass}`}
+                  className={`mt-2.5 truncate text-sm font-extrabold tracking-tight tabular-nums sm:text-lg ${card.valueClass}`}
                 >
                   <AnimatedNumber
                     value={card.value}
@@ -110,7 +106,7 @@ export function MonthlyOverview() {
                     prefix={card.prefix}
                   />
                 </div>
-                <p className="mt-0.5 text-[10px] sm:text-[11px] text-slate-400 truncate">
+                <p className="mt-0.5 truncate text-[10px] font-medium text-ink-soft sm:text-[11px]">
                   {card.sublabel}
                 </p>
               </GlassCard>
